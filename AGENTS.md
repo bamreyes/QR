@@ -53,3 +53,16 @@ Read `ARCHITECTURE.md` before creating new files, moving modules, or adding depe
 - **Imports:** Always use the `@/*` path alias (`./src/*`) for cross-directory imports instead of deep relative paths (`../../`).
 - **Storage:** Guest-first local `expo-sqlite` + Drizzle ORM with sync-ready columns (`id` UUIDv4, nullable `user_id`, `updated_at`, `deleted_at`, `sync_status`) for future Supabase sync.
 - **Verification:** Run `npx expo lint` and `npx tsc --noEmit` before finishing any task.
+
+## Auto-Create Missing Skills
+
+Whenever a task requires a repeatable, multi-step workflow or specialized convention that is NOT already covered by an existing skill:
+
+1. **Check first:** Inspect the existing workspace and built-in skills to make sure a matching skill doesn't already exist.
+2. **Only create if reusable:** Create a new skill only when the workflow is likely to be reused (e.g., scaffolding a layer, debugging a recurring error class, running a release/test checklist, enforcing a library convention). Do NOT create skills for one-off edits or trivial questions.
+3. **Follow the official format:** Read `C:\Users\Bam\.gemini\antigravity\builtin\skills\agy-customizations\SKILL.md` first (if not already read this session) and create the new `SKILL.md` in the exact auto-discovered workspace path with the required YAML frontmatter (`name` and `description`).
+4. **Keep it lean and general:**
+   - Write clear trigger conditions ("When to use").
+   - List concrete, step-by-step instructions and hard guardrails.
+   - Do not hardcode temporary file names, secrets, or one-off task details.
+5. **Announce and use it:** Briefly tell the user which new skill you created and why, then immediately follow it to complete the current task.
