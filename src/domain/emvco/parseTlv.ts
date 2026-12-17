@@ -66,3 +66,18 @@ export function parseNestedTlv(nodes: TlvNode[], parentTag: string): TlvNode[] {
 
   return parseTlv(parentValue);
 }
+
+/**
+ * Serializes TLV nodes back into a raw EMVCo `TTLLValue` payload string.
+ *
+ * @param nodes - Ordered TLV nodes to encode.
+ * @returns Concatenated EMVCo TLV string.
+ */
+export function serializeTlv(nodes: TlvNode[]): string {
+  return nodes
+    .map(
+      (node) =>
+        `${node.tag}${String(node.value.length).padStart(2, "0")}${node.value}`,
+    )
+    .join("");
+}

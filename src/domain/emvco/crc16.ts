@@ -1,6 +1,8 @@
+import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
+
 const CRC_POLYNOMIAL = 0x1021;
 const CRC_INIT = 0xffff;
-const CRC_TAG_PREFIX = "6304";
+export const CRC_TAG_PREFIX = "6304";
 
 /**
  * Encodes a string into UTF-8 bytes without `Buffer` or `TextEncoder`.
@@ -72,7 +74,7 @@ export function computeCrc16Ccitt(payload: string): string {
  * @returns `true` if the `6304` header and 4-char hex checksum are valid.
  */
 export function hasValidCrc(rawQr: string): boolean {
-  const trimmed = rawQr.trim();
+  const trimmed = normalizeRawQr(rawQr);
 
   if (trimmed.length < 8) return false;
 

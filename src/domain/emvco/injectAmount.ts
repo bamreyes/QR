@@ -1,17 +1,12 @@
-import { computeCrc16Ccitt } from "@/domain/emvco/crc16";
-import { type TlvNode, parseTlv } from "@/domain/emvco/parseTlv";
+import { CRC_TAG_PREFIX, computeCrc16Ccitt } from "@/domain/emvco/crc16";
+import {
+  type TlvNode,
+  parseTlv,
+  serializeTlv,
+} from "@/domain/emvco/parseTlv";
+import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
 
-const CRC_TAG_PREFIX = "6304";
 const MAX_AMOUNT_LENGTH = 13;
-
-function serializeTlv(nodes: TlvNode[]): string {
-  return nodes
-    .map(
-      (node) =>
-        `${node.tag}${String(node.value.length).padStart(2, "0")}${node.value}`,
-    )
-    .join("");
-}
 
 /**
  * Injects or replaces EMVCo Transaction Amount (tag `54`), sets Point of Initiation
@@ -27,7 +22,8 @@ export function injectAmount(rawQr: string, amount: number): string {
   const amountStr = amount.toFixed(2);
   if (amountStr.length > MAX_AMOUNT_LENGTH) return rawQr;
 
-  const nodes = parseTlv(rawQr);
+  const normalized = normalizeRawQr(rawQr);
+  const nodes = parseTlv(normalized);
   if (nodes.length === 0) return rawQr;
 
   let hasInitiationMethod = false;

@@ -2,6 +2,7 @@ import type { QrParseResult } from "@/domain/contracts/qr";
 import { hasValidCrc } from "@/domain/emvco/crc16";
 import { extractBankInfo } from "@/domain/emvco/extractBankInfo";
 import { findTlvValue, parseTlv } from "@/domain/emvco/parseTlv";
+import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
 
 const EMVCO_FORMAT_INDICATOR = "01";
 
@@ -12,7 +13,7 @@ const EMVCO_FORMAT_INDICATOR = "01";
  * @returns Parsed `QrParseResult`, or `null` if the string is not a valid EMVCo TLV payload.
  */
 export function parseQrPh(raw: string): QrParseResult | null {
-  const trimmed = raw.trim();
+  const trimmed = normalizeRawQr(raw);
   if (trimmed.length === 0) return null;
 
   const nodes = parseTlv(trimmed);
