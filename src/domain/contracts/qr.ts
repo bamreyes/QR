@@ -33,6 +33,7 @@ export interface VaultQr extends SyncMetadata {
   isVerifiedQrph: boolean;
   label: string | null;
   accountNumber: string | null;
+  accountName: string | null;
   rawPayload: string;
   isDefault: boolean;
 }
