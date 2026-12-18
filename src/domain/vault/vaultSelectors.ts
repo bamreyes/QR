@@ -48,7 +48,7 @@ export function filterBySearch(
 
 /**
  * Sorts vault accounts either alphabetically (`displayName`) or by most recently
- * paid (`lastPaidAt` descending, with alphabetical tie-breaking).
+ * updated (`updatedAt` descending, with alphabetical tie-breaking).
  *
  * @param accounts - Source list of vault accounts.
  * @param sortMode - `"ALPHABETICAL"` or `"RECENT"`.
@@ -67,7 +67,7 @@ export function sortVaultAccounts(
   }
 
   return [...accounts].sort((a, b) => {
-    const recencyDiff = (b.lastPaidAt ?? 0) - (a.lastPaidAt ?? 0);
+    const recencyDiff = b.updatedAt - a.updatedAt;
     if (recencyDiff !== 0) return recencyDiff;
 
     return a.displayName.localeCompare(b.displayName, undefined, {

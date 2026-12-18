@@ -3,13 +3,7 @@ import type { CardThemeId } from "@/domain/contracts/qr";
 import type { StagedAssetStatus } from "@/domain/contracts/staging";
 import type { SyncStatus } from "@/domain/contracts/sync";
 import type { VaultAccountCategory } from "@/domain/contracts/vault";
-import {
-  index,
-  integer,
-  real,
-  sqliteTable,
-  text,
-} from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const syncColumns = {
   userId: text("user_id"),
@@ -38,8 +32,6 @@ export const vaultAccounts = sqliteTable("vault_accounts", {
   category: text("category").$type<VaultAccountCategory>().notNull(),
   isPinned: integer("is_pinned", { mode: "boolean" }).notNull().default(false),
   pinOrder: integer("pin_order"),
-  lastPaidAmount: real("last_paid_amount"),
-  lastPaidAt: integer("last_paid_at"),
   ...syncColumns,
 });
 

@@ -16,6 +16,4 @@ export interface VaultAccount extends SyncMetadata {
   category: VaultAccountCategory;
   isPinned: boolean;
   pinOrder: number | null;
-  lastPaidAmount: number | null;
-  lastPaidAt: number | null;
 }
