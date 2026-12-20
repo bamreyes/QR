@@ -18,5 +18,6 @@ Follow these conventions when branching and committing changes.
 ## Commits
 
 - Use Conventional Commits: `<type>: <concise imperative summary>` (e.g. `feat: add EMVCo CRC validator`, `fix: handle missing recipient name`).
+- Do not include `(scope)` parentheses in commit subjects (write `feat: ...`, not `feat(contracts): ...`).
 - Keep commits atomic—one logical change per commit.
 - Never force-push `main` or rewrite shared history without explicit approval.
