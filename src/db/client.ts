@@ -3,7 +3,7 @@ import { migrate } from "drizzle-orm/expo-sqlite/migrator";
 import { openDatabaseSync } from "expo-sqlite";
 
 import migrations from "@/drizzle/migrations";
-import * as schema from "@/infrastructure/storage/schema";
+import * as schema from "@/db/schema";
 
 const DATABASE_NAME = "q!?.db";
 

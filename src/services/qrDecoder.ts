@@ -1,4 +1,4 @@
-import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
+import { normalizeRawQr } from "@/lib/normalize/normalizeRawQr";
 import { scanFromURLAsync } from "expo-camera";
 
 /**

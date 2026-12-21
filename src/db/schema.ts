@@ -1,8 +1,8 @@
-import type { BankCode } from "@/domain/contracts/bank";
-import type { CardThemeId } from "@/domain/contracts/qr";
-import type { StagedAssetStatus } from "@/domain/contracts/staging";
-import type { SyncStatus } from "@/domain/contracts/sync";
-import type { VaultAccountCategory } from "@/domain/contracts/vault";
+import type { BankCode } from "@/types/bank";
+import type { CardThemeId } from "@/types/qr";
+import type { StagedAssetStatus } from "@/types/staging";
+import type { SyncStatus } from "@/types/sync";
+import type { VaultAccountCategory } from "@/types/vault";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const syncColumns = {

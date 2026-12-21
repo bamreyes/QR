@@ -1,5 +1,5 @@
 const { withAndroidManifest } = require('expo/config-plugins');
-const bankAndroidPackages = require('../src/infrastructure/device/bankAndroidPackages.json');
+const bankAndroidPackages = require('../src/services/bankAndroidPackages.json');
 
 const BANK_PACKAGE_NAMES = Array.from(
   new Set(Object.values(bankAndroidPackages).flat()),

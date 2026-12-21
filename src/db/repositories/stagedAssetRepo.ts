@@ -1,13 +1,13 @@
 import type {
   StagedAsset,
   StagedAssetStatus,
-} from "@/domain/contracts/staging";
-import { db } from "@/infrastructure/storage/client";
+} from "@/types/staging";
+import { db } from "@/db/client";
 import {
   toStagedAsset,
   toStagedAssetRow,
-} from "@/infrastructure/storage/mappers";
-import { stagedAssets } from "@/infrastructure/storage/schema";
+} from "@/db/mappers";
+import { stagedAssets } from "@/db/schema";
 import { and, asc, eq, lte, ne } from "drizzle-orm";
 
 /**

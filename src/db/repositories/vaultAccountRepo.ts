@@ -1,10 +1,10 @@
-import type { VaultAccount } from "@/domain/contracts/vault";
-import { db } from "@/infrastructure/storage/client";
+import type { VaultAccount } from "@/types/vault";
+import { db } from "@/db/client";
 import {
   toVaultAccount,
   toVaultAccountRow,
-} from "@/infrastructure/storage/mappers";
-import { vaultAccounts, vaultQrs } from "@/infrastructure/storage/schema";
+} from "@/db/mappers";
+import { vaultAccounts, vaultQrs } from "@/db/schema";
 import { and, eq, isNull } from "drizzle-orm";
 
 /**

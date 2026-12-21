@@ -1,5 +1,5 @@
-import type { BankCode } from "@/domain/contracts/bank";
-import type { SyncMetadata } from "@/domain/contracts/sync";
+import type { BankCode } from "@/types/bank";
+import type { SyncMetadata } from "@/types/sync";
 
 export const CARD_THEME_IDS = [
   "lime",

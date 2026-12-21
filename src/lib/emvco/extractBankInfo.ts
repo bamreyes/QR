@@ -1,10 +1,10 @@
-import { findBankCodeByIdentifier } from "@/domain/banks/bankRegistry";
-import { type BankCode } from "@/domain/contracts/bank";
+import { findBankCodeByIdentifier } from "@/lib/banks/bankRegistry";
+import { type BankCode } from "@/types/bank";
 import {
   type TlvNode,
   findTlvValue,
   parseNestedTlv,
-} from "@/domain/emvco/parseTlv";
+} from "@/lib/emvco/parseTlv";
 
 const MERCHANT_ACCOUNT_TAGS = ["26", "27", "28"] as const;
 const QRPH_GUIDS = new Set(["com.p2pqrpay", "ph.ppmi.p2m"]);

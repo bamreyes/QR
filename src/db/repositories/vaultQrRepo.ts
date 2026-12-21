@@ -1,9 +1,9 @@
-import type { CardThemeId, VaultQr } from "@/domain/contracts/qr";
+import type { CardThemeId, VaultQr } from "@/types/qr";
 
-import { db } from "@/infrastructure/storage/client";
+import { db } from "@/db/client";
 
-import { toVaultQr, toVaultQrRow } from "@/infrastructure/storage/mappers";
-import { vaultQrs } from "@/infrastructure/storage/schema";
+import { toVaultQr, toVaultQrRow } from "@/db/mappers";
+import { vaultQrs } from "@/db/schema";
 
 import { and, asc, desc, eq, isNull, ne } from "drizzle-orm";
 

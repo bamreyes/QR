@@ -40,16 +40,16 @@ Docs: https://docs.expo.dev/eas/index.md
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
-## Q!? Project Rules (MVVM + Pure Core, Thin UI)
+## Q!? Project Rules (Pure Core, Thin UI)
 
 Read `ARCHITECTURE.md` before creating new files, moving modules, or adding dependencies.
 
-- **Maintainable Boundaries (Pure Core, Thin UI):** Separate pure business logic, parsers, normalizers, reducers, and comparators into small single-responsibility units with zero UI dependencies. Refactor duplicated or hard-to-maintain boundaries into one shared contract instead of patching copies across files.
+- **Maintainable Boundaries (Pure Core, Thin UI):** Separate pure business logic, parsers, normalizers, selectors, and shared types into small single-responsibility units with zero UI dependencies. Refactor duplicated or hard-to-maintain boundaries into one shared module instead of patching copies across files.
 - **One-Way Dependency Rule:**
-  - `src/app/` and `src/features/*/views/` (Views) -> `src/features/*/viewmodels/` (ViewModels)
-  - ViewModels -> `src/domain/` (Pure Core) and `src/infrastructure/` (Storage & Device)
-  - `src/domain/` must have ZERO imports from React, React Native, Expo, Drizzle, Infrastructure, Features, or App.
-  - Views must have ZERO imports from Drizzle, SQLite, MediaLibrary, Brightness, IntentLauncher, or `src/infrastructure/*`.
+  - `src/app/` and `src/features/*/components/` (UI) -> `src/features/*/hooks/` (Feature Hooks)
+  - Feature Hooks -> `src/lib/` + `src/types/` (Pure Core), `src/db/` (SQLite/Drizzle), and `src/services/` (Device APIs)
+  - `src/lib/` and `src/types/` must have ZERO imports from React, React Native, Expo, Drizzle, `src/db/*`, `src/services/*`, `src/features/*`, or `src/app/*`.
+  - UI (`src/app/`, `src/features/*/components/`) must have ZERO imports from Drizzle, SQLite, MediaLibrary, Brightness, IntentLauncher, `src/db/*`, or `src/services/*`.
 - **Imports:** Always use the `@/*` path alias (`./src/*`) for cross-directory imports instead of deep relative paths (`../../`).
 - **Storage:** Guest-first local `expo-sqlite` + Drizzle ORM with sync-ready columns (`id` UUIDv4, nullable `user_id`, `updated_at`, `deleted_at`, `sync_status`) for future Supabase sync.
 - **Verification:** Run `npx expo lint` and `npx tsc --noEmit` before finishing any task.

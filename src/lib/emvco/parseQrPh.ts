@@ -1,8 +1,8 @@
-import type { QrParseResult } from "@/domain/contracts/qr";
-import { hasValidCrc } from "@/domain/emvco/crc16";
-import { extractBankInfo } from "@/domain/emvco/extractBankInfo";
-import { findTlvValue, parseTlv } from "@/domain/emvco/parseTlv";
-import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
+import type { QrParseResult } from "@/types/qr";
+import { hasValidCrc } from "@/lib/emvco/crc16";
+import { extractBankInfo } from "@/lib/emvco/extractBankInfo";
+import { findTlvValue, parseTlv } from "@/lib/emvco/parseTlv";
+import { normalizeRawQr } from "@/lib/normalize/normalizeRawQr";
 
 const EMVCO_FORMAT_INDICATOR = "01";
 

@@ -1,4 +1,4 @@
-import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
+import { normalizeRawQr } from "@/lib/normalize/normalizeRawQr";
 
 const CRC_POLYNOMIAL = 0x1021;
 const CRC_INIT = 0xffff;

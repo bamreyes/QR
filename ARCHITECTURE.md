@@ -4,26 +4,27 @@
 
 ## Architectural Pattern
 
-- **Pattern:** Industry-standard **MVVM + Pure Core, Thin UI**.
-- **Maintainable Boundaries (Pure Core, Thin UI):** Separate pure business logic, parsers, normalizers, reducers, and comparators into small single-responsibility units with zero UI dependencies. Refactor duplicated or hard-to-maintain boundaries into one shared contract instead of patching copies across files.
+- **Pattern:** Feature-based **Pure Core, Thin UI** (React hooks act as ViewModels separating UI components from storage and device services).
+- **Maintainable Boundaries:** Keep pure business logic, parsers, normalizers, selectors, and types in small single-responsibility modules with zero React or Expo dependencies.
 
 ## One-Way Dependency Rule
 
 Dependencies flow strictly in one direction:
 
-- **View** (`src/app/`, `src/features/*/views/`) -> **ViewModel** (`src/features/*/viewmodels/`)
-- **ViewModel** (`src/features/*/viewmodels/`) -> **Domain** (`src/domain/`) and **Infrastructure** (`src/infrastructure/`)
-- **Domain** (`src/domain/`) has **ZERO** imports from React, React Native, Expo, Drizzle, Infrastructure, Features, or App.
-- **View** (`src/app/`, `src/features/*/views/`) has **ZERO** imports from Drizzle, SQLite, MediaLibrary, Brightness, IntentLauncher, or `src/infrastructure/*`.
+- **Screens & Components** (`src/app/`, `src/features/*/components/`) -> **Feature Hooks** (`src/features/*/hooks/`)
+- **Feature Hooks** (`src/features/*/hooks/`) -> **Pure Core** (`src/lib/`, `src/types/`) + **Database** (`src/db/`) + **Device Services** (`src/services/`)
+- **Pure Core** (`src/lib/`, `src/types/`) has **ZERO** imports from React, React Native, Expo, Drizzle, `src/db/*`, `src/services/*`, `src/features/*`, or `src/app/*`.
+- **Screens & Components** (`src/app/`, `src/features/*/components/`) have **ZERO** imports from Drizzle, SQLite, MediaLibrary, Brightness, IntentLauncher, `src/db/*`, or `src/services/*`.
 
 These boundaries are enforced statically in `eslint.config.js` via `no-restricted-imports`.
 
 ## Naming Conventions
 
-- **Views:** `PascalCase.tsx` (thin presentational components and route screens).
-- **ViewModels:** `use<ScreenOrFlow>ViewModel.ts`, returning `{ state, derived, actions }`.
-- **Domain modules:** `camelCase.ts`, one responsibility per file (pure functions, contracts, parsers, normalizers, reducers, comparators).
-- **Repositories:** `<entity>Repo.ts` inside `src/infrastructure/storage/repositories/`.
+- **Screens & Components:** `PascalCase.tsx` (thin presentational components and route screens).
+- **Feature Hooks:** `use<FeatureOrFlow>.ts` inside `src/features/<feature>/hooks/`, returning `{ state, derived, actions }`.
+- **Pure Logic & Types:** `camelCase.ts` inside `src/lib/` and `src/types/`, one responsibility per file.
+- **Database Repositories:** `<entity>Repo.ts` inside `src/db/repositories/`.
+- **Device Services:** `camelCase.ts` inside `src/services/` (camera decoding, gallery staging, brightness, app launcher).
 - **Imports:** Always use the `@/*` path alias (`./src/*`) for cross-directory imports instead of deep relative paths (`../../`).
 
 ## Storage Strategy
@@ -40,25 +41,24 @@ src/
 │   └── (tabs)/
 ├── features/
 │   ├── receive/
-│   │   ├── viewmodels/
-│   │   └── views/
+│   │   ├── hooks/
+│   │   └── components/
 │   ├── vault/
-│   │   ├── viewmodels/
-│   │   └── views/
+│   │   ├── hooks/
+│   │   └── components/
 │   └── staging/
-│       ├── viewmodels/
-│       └── views/
-├── domain/
-│   ├── contracts/
+│       ├── hooks/
+│       └── components/
+├── types/
+├── lib/
 │   ├── banks/
 │   ├── emvco/
 │   ├── normalize/
 │   ├── vault/
 │   └── staging/
-├── infrastructure/
-│   ├── storage/
-│   │   └── repositories/
-│   └── device/
+├── db/
+│   └── repositories/
+├── services/
 └── shared/
     ├── components/
     └── theme/

@@ -1,4 +1,4 @@
-import type { SyncMetadata } from "@/domain/contracts/sync";
+import type { SyncMetadata } from "@/types/sync";
 
 export const VAULT_ACCOUNT_CATEGORIES = [
   "Friends",

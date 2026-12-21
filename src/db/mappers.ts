@@ -1,27 +1,27 @@
-import { isBankCode } from "@/domain/banks/bankRegistry";
+import { isBankCode } from "@/lib/banks/bankRegistry";
 import {
   CARD_THEME_IDS,
   type CardThemeId,
   type PersonalQr,
   type VaultQr,
-} from "@/domain/contracts/qr";
+} from "@/types/qr";
 import {
   STAGED_ASSET_STATUSES,
   type StagedAsset,
   type StagedAssetStatus,
-} from "@/domain/contracts/staging";
-import { SYNC_STATUSES, type SyncStatus } from "@/domain/contracts/sync";
+} from "@/types/staging";
+import { SYNC_STATUSES, type SyncStatus } from "@/types/sync";
 import {
   VAULT_ACCOUNT_CATEGORIES,
   type VaultAccount,
   type VaultAccountCategory,
-} from "@/domain/contracts/vault";
+} from "@/types/vault";
 import type {
   personalQrs,
   stagedAssets,
   vaultAccounts,
   vaultQrs,
-} from "@/infrastructure/storage/schema";
+} from "@/db/schema";
 
 export type PersonalQrRow = typeof personalQrs.$inferSelect;
 export type NewPersonalQrRow = typeof personalQrs.$inferInsert;

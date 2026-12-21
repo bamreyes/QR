@@ -8,7 +8,7 @@ module.exports = defineConfig([
     ignores: ['dist/*'],
   },
   {
-    files: ['src/domain/**/*.ts'],
+    files: ['src/lib/**/*.ts', 'src/types/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -16,15 +16,15 @@ module.exports = defineConfig([
           paths: [
             {
               name: 'react',
-              message: 'Domain layer must remain pure and cannot import React.',
+              message: 'Pure core (src/lib, src/types) cannot import React.',
             },
             {
               name: 'react-native',
-              message: 'Domain layer must remain pure and cannot import React Native.',
+              message: 'Pure core (src/lib, src/types) cannot import React Native.',
             },
             {
               name: 'drizzle-orm',
-              message: 'Domain layer must remain pure and cannot import Drizzle ORM.',
+              message: 'Pure core (src/lib, src/types) cannot import Drizzle ORM.',
             },
           ],
           patterns: [
@@ -34,12 +34,13 @@ module.exports = defineConfig([
                 'expo-*',
                 'expo-*/*',
                 'drizzle-orm/*',
-                '@/infrastructure/*',
+                '@/db/*',
+                '@/services/*',
                 '@/features/*',
                 '@/app/*',
               ],
               message:
-                'Domain layer must have ZERO imports from Expo, Drizzle, Infrastructure, Features, or App.',
+                'Pure core (src/lib, src/types) must have ZERO imports from Expo, Drizzle, DB, Services, Features, or App.',
             },
           ],
         },
@@ -47,7 +48,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['src/app/**/*.tsx', 'src/features/**/views/**/*.tsx'],
+    files: ['src/app/**/*.tsx', 'src/features/**/components/**/*.tsx'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -55,32 +56,32 @@ module.exports = defineConfig([
           paths: [
             {
               name: 'drizzle-orm',
-              message: 'Views cannot import Drizzle ORM directly. Route through a ViewModel.',
+              message: 'Screens and UI components cannot import Drizzle ORM directly. Route through a feature hook.',
             },
             {
               name: 'expo-sqlite',
-              message: 'Views cannot import expo-sqlite directly. Route through a ViewModel.',
+              message: 'Screens and UI components cannot import expo-sqlite directly. Route through a feature hook.',
             },
             {
               name: 'expo-media-library',
               message:
-                'Views cannot import expo-media-library directly. Route through a ViewModel.',
+                'Screens and UI components cannot import expo-media-library directly. Route through a feature hook.',
             },
             {
               name: 'expo-brightness',
-              message: 'Views cannot import expo-brightness directly. Route through a ViewModel.',
+              message: 'Screens and UI components cannot import expo-brightness directly. Route through a feature hook.',
             },
             {
               name: 'expo-intent-launcher',
               message:
-                'Views cannot import expo-intent-launcher directly. Route through a ViewModel.',
+                'Screens and UI components cannot import expo-intent-launcher directly. Route through a feature hook.',
             },
           ],
           patterns: [
             {
-              group: ['drizzle-orm/*', '@/infrastructure/*'],
+              group: ['drizzle-orm/*', '@/db/*', '@/services/*'],
               message:
-                'Views cannot import Drizzle or src/infrastructure/* directly. Route through a ViewModel.',
+                'Screens and UI components cannot import Drizzle, src/db/*, or src/services/* directly. Route through a feature hook.',
             },
           ],
         },

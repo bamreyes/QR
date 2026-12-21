@@ -1,4 +1,4 @@
-import type { ExpiryState, StagedAsset } from "@/domain/contracts/staging";
+import type { ExpiryState, StagedAsset } from "@/types/staging";
 
 const MS_PER_SECOND = 1000;
 const DEFAULT_WARNING_THRESHOLD_SECONDS = 60;

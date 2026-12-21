@@ -2,6 +2,6 @@
 export default {
   dialect: 'sqlite',
   driver: 'expo',
-  schema: './src/infrastructure/storage/schema.ts',
+  schema: './src/db/schema.ts',
   out: './drizzle',
 } as const;

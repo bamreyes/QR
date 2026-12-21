@@ -1,10 +1,10 @@
-import { CRC_TAG_PREFIX, computeCrc16Ccitt } from "@/domain/emvco/crc16";
+import { CRC_TAG_PREFIX, computeCrc16Ccitt } from "@/lib/emvco/crc16";
 import {
   type TlvNode,
   parseTlv,
   serializeTlv,
-} from "@/domain/emvco/parseTlv";
-import { normalizeRawQr } from "@/domain/normalize/normalizeRawQr";
+} from "@/lib/emvco/parseTlv";
+import { normalizeRawQr } from "@/lib/normalize/normalizeRawQr";
 
 const MAX_AMOUNT_LENGTH = 13;
 

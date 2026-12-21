@@ -37,7 +37,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/domain/**/*.test.ts"],
+    include: ["src/lib/**/*.test.ts"],
     passWithNoTests: true,
   },
 });

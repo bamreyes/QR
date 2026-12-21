@@ -1,7 +1,7 @@
 import type {
   VaultAccount,
   VaultAccountCategory,
-} from "@/domain/contracts/vault";
+} from "@/types/vault";
 
 export type VaultCategoryFilter = VaultAccountCategory | "ALL";
 export type VaultSortMode = "ALPHABETICAL" | "RECENT";

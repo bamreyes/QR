@@ -2,7 +2,7 @@ import {
   BANK_CODES,
   BankMetadata,
   type BankCode,
-} from "@/domain/contracts/bank";
+} from "@/types/bank";
 
 export const BANK_REGISTRY: Record<BankCode, BankMetadata> = {
   GCASH: {

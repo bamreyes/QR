@@ -1,6 +1,6 @@
-import { getBankMetadata } from "@/domain/banks/bankRegistry";
-import { BANK_CODES, type BankCode } from "@/domain/contracts/bank";
-import bankAndroidPackages from "@/infrastructure/device/bankAndroidPackages.json";
+import { getBankMetadata } from "@/lib/banks/bankRegistry";
+import { BANK_CODES, type BankCode } from "@/types/bank";
+import bankAndroidPackages from "@/services/bankAndroidPackages.json";
 import { requireOptionalNativeModule } from "expo";
 import { openApplication } from "expo-intent-launcher";
 import { Platform } from "react-native";

@@ -1,10 +1,10 @@
-import type { PersonalQr } from "@/domain/contracts/qr";
-import { db } from "@/infrastructure/storage/client";
+import type { PersonalQr } from "@/types/qr";
+import { db } from "@/db/client";
 import {
   toPersonalQr,
   toPersonalQrRow,
-} from "@/infrastructure/storage/mappers";
-import { personalQrs } from "@/infrastructure/storage/schema";
+} from "@/db/mappers";
+import { personalQrs } from "@/db/schema";
 import { and, asc, desc, eq, isNull, ne } from "drizzle-orm";
 
 /**
