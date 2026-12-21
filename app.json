@@ -56,7 +56,8 @@
           "photosPermission": "Allow Q!? to import QR PH screenshots from your photo library."
         }
       ],
-      "./plugins/withShortCxxPath"
+      "./plugins/withShortCxxPath",
+      "./plugins/withBankAppQueries"
     ],
     "experiments": {
       "typedRoutes": true,
