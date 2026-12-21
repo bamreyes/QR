@@ -34,7 +34,30 @@
           "imageWidth": 76
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Q!? to access your camera to scan QR PH codes.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Q!? to manage temporary staged QR images in your gallery.",
+          "savePhotosPermission": "Allow Q!? to save temporary staged QR images to your gallery.",
+          "granularPermissions": ["photo"]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Q!? to import QR PH screenshots from your photo library."
+        }
+      ],
+      "./plugins/withShortCxxPath",
+      "./plugins/withBankAppQueries"
     ],
     "experiments": {
       "typedRoutes": true,

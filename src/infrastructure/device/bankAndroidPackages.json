@@ -1,0 +1,11 @@
+{
+  "GCASH": ["com.globe.gcash.android"],
+  "GOTYME": ["ph.com.gotyme"],
+  "MAYA": ["com.paymaya"],
+  "MARIBANK": ["ph.seabank.seabank"],
+  "BPI": ["com.bpi.ng.app"],
+  "BDO": ["ph.com.bdo.pay", "ph.com.bdo.retail"],
+  "UNIONBANK": ["com.unionbankph.online"],
+  "LANDBANK": ["com.landbank.mobilebanking"],
+  "UNKNOWN": []
+}

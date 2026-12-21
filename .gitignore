@@ -42,6 +42,10 @@ example
 /ios
 /android
 
+# local native module build outputs
+modules/**/android/.gradle/
+modules/**/android/build/
+
 # local overrides
 *.local.ts
 *.local.json
