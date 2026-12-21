@@ -38,7 +38,7 @@ export type NewStagedAssetRow = typeof stagedAssets.$inferInsert;
 function toSyncStatus(value: string): SyncStatus {
   return (SYNC_STATUSES as readonly string[]).includes(value)
     ? (value as SyncStatus)
-    : "DIRTY";
+    : "dirty";
 }
 
 function toVaultAccountCategory(value: string): VaultAccountCategory {
@@ -56,7 +56,7 @@ function toCardThemeId(value: string): CardThemeId {
 function toStagedAssetStatus(value: string): StagedAssetStatus {
   return (STAGED_ASSET_STATUSES as readonly string[]).includes(value)
     ? (value as StagedAssetStatus)
-    : "FAILED";
+    : "failed";
 }
 
 /**

@@ -37,7 +37,7 @@ export function getVaultAccountById(id: string): VaultAccount | null {
 }
 
 /**
- * Inserts a new vault account or updates an existing one, stamping `updatedAt` and `"DIRTY"`.
+ * Inserts a new vault account or updates an existing one, stamping `updatedAt` and `"dirty"`.
  *
  * @param account - Vault account domain object to persist.
  * @param now - Optional Unix timestamp in ms (defaults to `Date.now()`).
@@ -50,7 +50,7 @@ export function upsertVaultAccount(
   const next: VaultAccount = {
     ...account,
     updatedAt: now,
-    syncStatus: "DIRTY",
+    syncStatus: "dirty",
   };
 
   const row = db
@@ -92,7 +92,7 @@ export function setVaultAccountPin(
       isPinned,
       pinOrder: isPinned ? pinOrder : null,
       updatedAt: now,
-      syncStatus: "DIRTY",
+      syncStatus: "dirty",
     })
     .where(and(eq(vaultAccounts.id, id), isNull(vaultAccounts.deletedAt)))
     .run();
@@ -110,7 +110,7 @@ export function softDeleteVaultAccount(id: string, now = Date.now()): void {
       .set({
         deletedAt: now,
         updatedAt: now,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
         isPinned: false,
         pinOrder: null,
       })
@@ -121,7 +121,7 @@ export function softDeleteVaultAccount(id: string, now = Date.now()): void {
       .set({
         deletedAt: now,
         updatedAt: now,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
       })
       .where(and(eq(vaultQrs.vaultAccountId, id), isNull(vaultQrs.deletedAt)))
       .run();

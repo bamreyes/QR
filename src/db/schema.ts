@@ -13,7 +13,7 @@ const syncColumns = {
   syncStatus: text("sync_status")
     .$type<SyncStatus>()
     .notNull()
-    .default("DIRTY"),
+    .default("dirty"),
 };
 
 export const personalQrs = sqliteTable("personal_qrs", {
@@ -70,7 +70,7 @@ export const stagedAssets = sqliteTable(
     status: text("status")
       .$type<StagedAssetStatus>()
       .notNull()
-      .default("ACTIVE"),
+      .default("active"),
   },
   (table) => [
     index("idx_staged_assets_status_expires").on(table.status, table.expiresAt),

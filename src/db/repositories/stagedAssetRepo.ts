@@ -34,7 +34,7 @@ export function listActiveStagedAssets(): StagedAsset[] {
   const rows = db
     .select()
     .from(stagedAssets)
-    .where(eq(stagedAssets.status, "ACTIVE"))
+    .where(eq(stagedAssets.status, "active"))
     .orderBy(asc(stagedAssets.expiresAt))
     .all();
   return rows.map(toStagedAsset);
@@ -52,7 +52,7 @@ export function listExpiredStagedAssets(nowMs = Date.now()): StagedAsset[] {
     .from(stagedAssets)
     .where(
       and(
-        eq(stagedAssets.status, "ACTIVE"),
+        eq(stagedAssets.status, "active"),
         lte(stagedAssets.expiresAt, nowMs),
       ),
     )
@@ -65,7 +65,7 @@ export function listExpiredStagedAssets(nowMs = Date.now()): StagedAsset[] {
  * Updates the status of a staged asset (no-op if already in that status).
  *
  * @param id - Staged asset UUID.
- * @param status - New status (`"ACTIVE"`, `"CLEANED"`, or `"FAILED"`).
+ * @param status - New status (`"active"`, `"cleaned"`, or `"failed"`).
  */
 export function updateStagedAssetStatus(
   id: string,
@@ -78,14 +78,14 @@ export function updateStagedAssetStatus(
 }
 
 /**
- * Hard-deletes all staged asset rows marked `"CLEANED"` (device-only table never syncs).
+ * Hard-deletes all staged asset rows marked `"cleaned"` (device-only table never syncs).
  *
  * @returns Number of deleted rows.
  */
 export function deleteCleanedStagedAssets(): number {
   const result = db
     .delete(stagedAssets)
-    .where(eq(stagedAssets.status, "CLEANED"))
+    .where(eq(stagedAssets.status, "cleaned"))
     .run();
   return result.changes;
 }

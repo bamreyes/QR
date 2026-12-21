@@ -84,7 +84,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'DIRTY'"
+          "default": "'dirty'"
         }
       },
       "indexes": {},
@@ -130,7 +130,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'ACTIVE'"
+          "default": "'active'"
         }
       },
       "indexes": {
@@ -221,7 +221,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'DIRTY'"
+          "default": "'dirty'"
         }
       },
       "indexes": {},
@@ -340,7 +340,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'DIRTY'"
+          "default": "'dirty'"
         }
       },
       "indexes": {

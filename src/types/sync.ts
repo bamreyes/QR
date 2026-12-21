@@ -1,4 +1,4 @@
-export const SYNC_STATUSES = ["DIRTY", "SYNCED"] as const;
+export const SYNC_STATUSES = ["dirty", "synced"] as const;
 
 export type SyncStatus = (typeof SYNC_STATUSES)[number];
 

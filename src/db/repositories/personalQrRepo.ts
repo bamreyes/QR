@@ -38,7 +38,7 @@ export function getPersonalQrById(id: string): PersonalQr | null {
 }
 
 /**
- * Inserts or updates a personal QR, stamping `updatedAt` and `"DIRTY"`.
+ * Inserts or updates a personal QR, stamping `updatedAt` and `"dirty"`.
  *
  * @param qr - Personal QR domain object to persist.
  * @param now - Optional Unix timestamp in ms (defaults to `Date.now()`).
@@ -48,7 +48,7 @@ export function upsertPersonalQr(qr: PersonalQr, now = Date.now()): PersonalQr {
   const next: PersonalQr = {
     ...qr,
     updatedAt: now,
-    syncStatus: "DIRTY",
+    syncStatus: "dirty",
   };
 
   const row = db
@@ -88,7 +88,7 @@ export function reorderPersonalQrs(
   db.transaction((tx) => {
     orderedIds.forEach((id, sortOrder) => {
       tx.update(personalQrs)
-        .set({ sortOrder, updatedAt: now, syncStatus: "DIRTY" })
+        .set({ sortOrder, updatedAt: now, syncStatus: "dirty" })
         .where(
           and(
             eq(personalQrs.id, id),
@@ -112,7 +112,7 @@ export function softDeletePersonalQr(id: string, now = Date.now()): void {
     .set({
       deletedAt: now,
       updatedAt: now,
-      syncStatus: "DIRTY",
+      syncStatus: "dirty",
     })
     .where(and(eq(personalQrs.id, id), isNull(personalQrs.deletedAt)))
     .run();

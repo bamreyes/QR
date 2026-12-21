@@ -58,7 +58,7 @@ export function findVaultQrByRawPayload(rawPayload: string): VaultQr | null {
 }
 
 /**
- * Inserts or updates a vault QR, stamping `updatedAt` and `"DIRTY"`.
+ * Inserts or updates a vault QR, stamping `updatedAt` and `"dirty"`.
  *
  * @param qr - Vault QR domain object to persist.
  * @param now - Optional Unix timestamp in ms (defaults to `Date.now()`).
@@ -68,7 +68,7 @@ export function upsertVaultQr(qr: VaultQr, now = Date.now()): VaultQr {
   const next: VaultQr = {
     ...qr,
     updatedAt: now,
-    syncStatus: "DIRTY",
+    syncStatus: "dirty",
   };
 
   const row = db
@@ -125,7 +125,7 @@ export function setDefaultVaultQr(
     tx.update(vaultQrs)
       .set({
         isDefault: false,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
         updatedAt: now,
       })
       .where(
@@ -139,7 +139,7 @@ export function setDefaultVaultQr(
     tx.update(vaultQrs)
       .set({
         isDefault: true,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
         updatedAt: now,
       })
       .where(
@@ -167,7 +167,7 @@ export function updateVaultQrTheme(
   now = Date.now(),
 ): void {
   db.update(vaultQrs)
-    .set({ themeId, updatedAt: now, syncStatus: "DIRTY" })
+    .set({ themeId, updatedAt: now, syncStatus: "dirty" })
     .where(
       and(
         eq(vaultQrs.id, id),
@@ -202,7 +202,7 @@ export function softDeleteVaultQr(id: string, now = Date.now()): void {
         deletedAt: now,
         updatedAt: now,
         isDefault: false,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
       })
       .where(and(eq(vaultQrs.id, id), isNull(vaultQrs.deletedAt)))
       .run();
@@ -228,7 +228,7 @@ export function softDeleteVaultQr(id: string, now = Date.now()): void {
       .set({
         isDefault: true,
         updatedAt: now,
-        syncStatus: "DIRTY",
+        syncStatus: "dirty",
       })
       .where(and(eq(vaultQrs.id, nextDefault.id), isNull(vaultQrs.deletedAt)))
       .run();

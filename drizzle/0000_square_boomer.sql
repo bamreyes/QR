@@ -9,7 +9,7 @@ CREATE TABLE `personal_qrs` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	`deleted_at` integer,
-	`sync_status` text DEFAULT 'DIRTY' NOT NULL
+	`sync_status` text DEFAULT 'dirty' NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `staged_assets` (
@@ -17,7 +17,7 @@ CREATE TABLE `staged_assets` (
 	`media_asset_id` text NOT NULL,
 	`local_uri` text NOT NULL,
 	`expires_at` integer NOT NULL,
-	`status` text DEFAULT 'ACTIVE' NOT NULL
+	`status` text DEFAULT 'active' NOT NULL
 );
 --> statement-breakpoint
 CREATE INDEX `idx_staged_assets_status_expires` ON `staged_assets` (`status`,`expires_at`);--> statement-breakpoint
@@ -31,7 +31,7 @@ CREATE TABLE `vault_accounts` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	`deleted_at` integer,
-	`sync_status` text DEFAULT 'DIRTY' NOT NULL
+	`sync_status` text DEFAULT 'dirty' NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `vault_qrs` (
@@ -49,7 +49,7 @@ CREATE TABLE `vault_qrs` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	`deleted_at` integer,
-	`sync_status` text DEFAULT 'DIRTY' NOT NULL,
+	`sync_status` text DEFAULT 'dirty' NOT NULL,
 	FOREIGN KEY (`vault_account_id`) REFERENCES `vault_accounts`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint

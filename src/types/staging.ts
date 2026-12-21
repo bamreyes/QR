@@ -1,4 +1,4 @@
-export const STAGED_ASSET_STATUSES = ["ACTIVE", "CLEANED", "FAILED"] as const;
+export const STAGED_ASSET_STATUSES = ["active", "cleaned", "failed"] as const;
 
 export type StagedAssetStatus = (typeof STAGED_ASSET_STATUSES)[number];
 
