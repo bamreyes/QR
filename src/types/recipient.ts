@@ -1,6 +1,6 @@
 import type { SyncMetadata } from "@/types/sync";
 
-export const VAULT_ACCOUNT_CATEGORIES = [
+export const RECIPIENT_CATEGORIES = [
   "Friends",
   "Family",
   "Merchants",
@@ -8,12 +8,12 @@ export const VAULT_ACCOUNT_CATEGORIES = [
   "Services",
 ] as const;
 
-export type VaultAccountCategory = (typeof VAULT_ACCOUNT_CATEGORIES)[number];
+export type RecipientCategory = (typeof RECIPIENT_CATEGORIES)[number];
 
-export interface VaultAccount extends SyncMetadata {
+export interface Recipient extends SyncMetadata {
   id: string;
   displayName: string;
-  category: VaultAccountCategory;
+  category: RecipientCategory;
   isPinned: boolean;
   pinOrder: number | null;
 }

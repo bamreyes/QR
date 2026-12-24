@@ -1,9 +1,13 @@
 import { isBankCode } from "@/lib/banks/bankRegistry";
 import {
+  CARD_PATTERN_IDS,
   CARD_THEME_IDS,
+  DEFAULT_CARD_PATTERN_ID,
+  DEFAULT_CARD_THEME_ID,
+  type CardPatternId,
   type CardThemeId,
   type PersonalQr,
-  type VaultQr,
+  type RecipientQr,
 } from "@/types/qr";
 import {
   STAGED_ASSET_STATUSES,
@@ -12,25 +16,25 @@ import {
 } from "@/types/staging";
 import { SYNC_STATUSES, type SyncStatus } from "@/types/sync";
 import {
-  VAULT_ACCOUNT_CATEGORIES,
-  type VaultAccount,
-  type VaultAccountCategory,
-} from "@/types/vault";
+  RECIPIENT_CATEGORIES,
+  type Recipient,
+  type RecipientCategory,
+} from "@/types/recipient";
 import type {
   personalQrs,
+  recipientQrs,
+  recipients,
   stagedAssets,
-  vaultAccounts,
-  vaultQrs,
 } from "@/db/schema";
 
 export type PersonalQrRow = typeof personalQrs.$inferSelect;
 export type NewPersonalQrRow = typeof personalQrs.$inferInsert;
 
-export type VaultAccountRow = typeof vaultAccounts.$inferSelect;
-export type NewVaultAccountRow = typeof vaultAccounts.$inferInsert;
+export type RecipientRow = typeof recipients.$inferSelect;
+export type NewRecipientRow = typeof recipients.$inferInsert;
 
-export type VaultQrRow = typeof vaultQrs.$inferSelect;
-export type NewVaultQrRow = typeof vaultQrs.$inferInsert;
+export type RecipientQrRow = typeof recipientQrs.$inferSelect;
+export type NewRecipientQrRow = typeof recipientQrs.$inferInsert;
 
 export type StagedAssetRow = typeof stagedAssets.$inferSelect;
 export type NewStagedAssetRow = typeof stagedAssets.$inferInsert;
@@ -41,16 +45,22 @@ function toSyncStatus(value: string): SyncStatus {
     : "dirty";
 }
 
-function toVaultAccountCategory(value: string): VaultAccountCategory {
-  return (VAULT_ACCOUNT_CATEGORIES as readonly string[]).includes(value)
-    ? (value as VaultAccountCategory)
+function toRecipientCategory(value: string): RecipientCategory {
+  return (RECIPIENT_CATEGORIES as readonly string[]).includes(value)
+    ? (value as RecipientCategory)
     : "Merchants";
 }
 
 function toCardThemeId(value: string): CardThemeId {
   return (CARD_THEME_IDS as readonly string[]).includes(value)
     ? (value as CardThemeId)
-    : "lime";
+    : DEFAULT_CARD_THEME_ID;
+}
+
+function toCardPatternId(value: string): CardPatternId {
+  return (CARD_PATTERN_IDS as readonly string[]).includes(value)
+    ? (value as CardPatternId)
+    : DEFAULT_CARD_PATTERN_ID;
 }
 
 function toStagedAssetStatus(value: string): StagedAssetStatus {
@@ -70,6 +80,8 @@ export function toPersonalQr(row: PersonalQrRow): PersonalQr {
     id: row.id,
     userId: row.userId ?? null,
     bankCode: isBankCode(row.bankCode) ? row.bankCode : "UNKNOWN",
+    themeId: toCardThemeId(row.themeId),
+    patternId: toCardPatternId(row.patternId),
     accountName: row.accountName,
     accountNumber: row.accountNumber ?? null,
     rawPayload: row.rawPayload,
@@ -92,6 +104,8 @@ export function toPersonalQrRow(qr: PersonalQr): NewPersonalQrRow {
     id: qr.id,
     userId: qr.userId ?? null,
     bankCode: qr.bankCode,
+    themeId: qr.themeId,
+    patternId: qr.patternId,
     accountName: qr.accountName,
     accountNumber: qr.accountNumber ?? null,
     rawPayload: qr.rawPayload,
@@ -104,17 +118,17 @@ export function toPersonalQrRow(qr: PersonalQr): NewPersonalQrRow {
 }
 
 /**
- * Maps a `vault_accounts` SQLite row to a `VaultAccount` domain object.
+ * Maps a `recipients` SQLite row to a `Recipient` domain object.
  *
- * @param row - Raw Drizzle row from `vault_accounts`.
- * @returns Validated `VaultAccount`.
+ * @param row - Raw Drizzle row from `recipients`.
+ * @returns Validated `Recipient`.
  */
-export function toVaultAccount(row: VaultAccountRow): VaultAccount {
+export function toRecipient(row: RecipientRow): Recipient {
   return {
     id: row.id,
     userId: row.userId ?? null,
     displayName: row.displayName,
-    category: toVaultAccountCategory(row.category),
+    category: toRecipientCategory(row.category),
     isPinned: Boolean(row.isPinned),
     pinOrder: row.pinOrder ?? null,
     createdAt: row.createdAt,
@@ -125,39 +139,40 @@ export function toVaultAccount(row: VaultAccountRow): VaultAccount {
 }
 
 /**
- * Maps a `VaultAccount` domain object to a `vault_accounts` SQLite insert/update row.
+ * Maps a `Recipient` domain object to a `recipients` SQLite insert/update row.
  *
- * @param account - Domain `VaultAccount`.
- * @returns Drizzle insert row for `vault_accounts`.
+ * @param recipient - Domain `Recipient`.
+ * @returns Drizzle insert row for `recipients`.
  */
-export function toVaultAccountRow(account: VaultAccount): NewVaultAccountRow {
+export function toRecipientRow(recipient: Recipient): NewRecipientRow {
   return {
-    id: account.id,
-    userId: account.userId ?? null,
-    displayName: account.displayName,
-    category: account.category,
-    isPinned: Boolean(account.isPinned),
-    pinOrder: account.pinOrder ?? null,
-    createdAt: account.createdAt,
-    updatedAt: account.updatedAt,
-    deletedAt: account.deletedAt ?? null,
-    syncStatus: account.syncStatus,
+    id: recipient.id,
+    userId: recipient.userId ?? null,
+    displayName: recipient.displayName,
+    category: recipient.category,
+    isPinned: Boolean(recipient.isPinned),
+    pinOrder: recipient.pinOrder ?? null,
+    createdAt: recipient.createdAt,
+    updatedAt: recipient.updatedAt,
+    deletedAt: recipient.deletedAt ?? null,
+    syncStatus: recipient.syncStatus,
   };
 }
 
 /**
- * Maps a `vault_qrs` SQLite row to a `VaultQr` domain object.
+ * Maps a `recipient_qrs` SQLite row to a `RecipientQr` domain object.
  *
- * @param row - Raw Drizzle row from `vault_qrs`.
- * @returns Validated `VaultQr`.
+ * @param row - Raw Drizzle row from `recipient_qrs`.
+ * @returns Validated `RecipientQr`.
  */
-export function toVaultQr(row: VaultQrRow): VaultQr {
+export function toRecipientQr(row: RecipientQrRow): RecipientQr {
   return {
     id: row.id,
     userId: row.userId ?? null,
-    vaultAccountId: row.vaultAccountId,
+    recipientId: row.recipientId,
     bankCode: isBankCode(row.bankCode) ? row.bankCode : "UNKNOWN",
     themeId: toCardThemeId(row.themeId),
+    patternId: toCardPatternId(row.patternId),
     isVerifiedQrph: Boolean(row.isVerifiedQrph),
     label: row.label ?? null,
     accountName: row.accountName ?? null,
@@ -172,18 +187,19 @@ export function toVaultQr(row: VaultQrRow): VaultQr {
 }
 
 /**
- * Maps a `VaultQr` domain object to a `vault_qrs` SQLite insert/update row.
+ * Maps a `RecipientQr` domain object to a `recipient_qrs` SQLite insert/update row.
  *
- * @param qr - Domain `VaultQr`.
- * @returns Drizzle insert row for `vault_qrs`.
+ * @param qr - Domain `RecipientQr`.
+ * @returns Drizzle insert row for `recipient_qrs`.
  */
-export function toVaultQrRow(qr: VaultQr): NewVaultQrRow {
+export function toRecipientQrRow(qr: RecipientQr): NewRecipientQrRow {
   return {
     id: qr.id,
     userId: qr.userId ?? null,
-    vaultAccountId: qr.vaultAccountId,
+    recipientId: qr.recipientId,
     bankCode: qr.bankCode,
     themeId: qr.themeId,
+    patternId: qr.patternId,
     isVerifiedQrph: Boolean(qr.isVerifiedQrph),
     label: qr.label ?? null,
     accountName: qr.accountName ?? null,

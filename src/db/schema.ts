@@ -1,8 +1,8 @@
 import type { BankCode } from "@/types/bank";
-import type { CardThemeId } from "@/types/qr";
+import type { CardPatternId, CardThemeId } from "@/types/qr";
 import type { StagedAssetStatus } from "@/types/staging";
 import type { SyncStatus } from "@/types/sync";
-import type { VaultAccountCategory } from "@/types/vault";
+import type { RecipientCategory } from "@/types/recipient";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const syncColumns = {
@@ -19,6 +19,11 @@ const syncColumns = {
 export const personalQrs = sqliteTable("personal_qrs", {
   id: text("id").primaryKey(),
   bankCode: text("bank_code").$type<BankCode>().notNull(),
+  themeId: text("theme_id").$type<CardThemeId>().notNull().default("volt"),
+  patternId: text("pattern_id")
+    .$type<CardPatternId>()
+    .notNull()
+    .default("ring"),
   accountName: text("account_name").notNull(),
   accountNumber: text("account_number"),
   rawPayload: text("raw_payload").notNull(),
@@ -26,24 +31,28 @@ export const personalQrs = sqliteTable("personal_qrs", {
   ...syncColumns,
 });
 
-export const vaultAccounts = sqliteTable("vault_accounts", {
+export const recipients = sqliteTable("recipients", {
   id: text("id").primaryKey(),
   displayName: text("display_name").notNull(),
-  category: text("category").$type<VaultAccountCategory>().notNull(),
+  category: text("category").$type<RecipientCategory>().notNull(),
   isPinned: integer("is_pinned", { mode: "boolean" }).notNull().default(false),
   pinOrder: integer("pin_order"),
   ...syncColumns,
 });
 
-export const vaultQrs = sqliteTable(
-  "vault_qrs",
+export const recipientQrs = sqliteTable(
+  "recipient_qrs",
   {
     id: text("id").primaryKey(),
-    vaultAccountId: text("vault_account_id")
+    recipientId: text("recipient_id")
       .notNull()
-      .references(() => vaultAccounts.id, { onDelete: "cascade" }),
+      .references(() => recipients.id, { onDelete: "cascade" }),
     bankCode: text("bank_code").$type<BankCode>().notNull(),
-    themeId: text("theme_id").$type<CardThemeId>().notNull().default("lime"),
+    themeId: text("theme_id").$type<CardThemeId>().notNull().default("volt"),
+    patternId: text("pattern_id")
+      .$type<CardPatternId>()
+      .notNull()
+      .default("ring"),
     isVerifiedQrph: integer("is_verified_qrph", { mode: "boolean" })
       .notNull()
       .default(false),
@@ -56,7 +65,7 @@ export const vaultQrs = sqliteTable(
       .default(false),
     ...syncColumns,
   },
-  (table) => [index("idx_vault_qrs_account_id").on(table.vaultAccountId)],
+  (table) => [index("idx_recipient_qrs_recipient_id").on(table.recipientId)],
 );
 
 /** Device-only staging assets table */
