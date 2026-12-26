@@ -1,44 +1,121 @@
 import "@/global.css";
 
-import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import { Button, StyleSheet, useColorScheme } from "react-native";
+import {
+  FamiljenGrotesk_400Regular,
+  FamiljenGrotesk_500Medium,
+  FamiljenGrotesk_600SemiBold,
+  FamiljenGrotesk_700Bold,
+} from "@expo-google-fonts/familjen-grotesk";
+import {
+  GeistMono_400Regular,
+  GeistMono_500Medium,
+  GeistMono_600SemiBold,
+  GeistMono_700Bold,
+} from "@expo-google-fonts/geist-mono";
+import { useFonts } from "expo-font";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { hideAsync, preventAutoHideAsync } from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useCallback, useRef } from "react";
+import { Pressable, View, useColorScheme } from "react-native";
 
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
-import AppTabs from "@/components/app-tabs";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { Spacing } from "@/constants/theme";
 import { useAppBootstrap } from "@/features/staging/hooks/useAppBootstrap";
+import { AppText } from "@/shared/components/AppText";
+import { SplashOverlay } from "@/shared/components/SplashOverlay";
+import { COLORS } from "@/shared/theme/tokens";
 
-SplashScreen.preventAutoHideAsync();
+void preventAutoHideAsync();
 
-export default function TabLayout() {
+const LightNavigationTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: COLORS.surface.canvas,
+    card: COLORS.surface.card,
+    text: COLORS.text.primary,
+    border: COLORS.surface.border,
+    primary: COLORS.surface.ink,
+  },
+};
+
+const DarkNavigationTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: COLORS.neutral[950],
+    card: COLORS.neutral[900],
+    text: COLORS.text.inverse,
+    border: COLORS.neutral[800],
+    primary: COLORS.primary[500],
+  },
+};
+
+export default function RootLayout() {
   const colorScheme = useColorScheme();
   const { state, actions } = useAppBootstrap();
+  const [fontsLoaded, fontError] = useFonts({
+    FamiljenGrotesk_400Regular,
+    FamiljenGrotesk_500Medium,
+    FamiljenGrotesk_600SemiBold,
+    FamiljenGrotesk_700Bold,
+    GeistMono_400Regular,
+    GeistMono_500Medium,
+    GeistMono_600SemiBold,
+    GeistMono_700Bold,
+  });
+
+  const isFontsSettled = fontsLoaded || fontError !== null;
+  const isAppReady = state.isReady && isFontsSettled;
+  const hasHiddenNativeSplash = useRef(false);
+
+  const handleSplashLayout = useCallback(() => {
+    if (hasHiddenNativeSplash.current) return;
+    hasHiddenNativeSplash.current = true;
+    void hideAsync();
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      {state.isReady ? (
-        <AppTabs />
-      ) : state.error ? (
-        <ThemedView style={styles.errorContainer}>
-          <ThemedText type="subtitle">Startup Error</ThemedText>
-          <ThemedText>{state.error}</ThemedText>
-          <Button title="Retry" onPress={actions.retry} />
-        </ThemedView>
+    <ThemeProvider
+      value={
+        colorScheme === "dark" ? DarkNavigationTheme : LightNavigationTheme
+      }
+    >
+      <StatusBar style="auto" />
+      {isAppReady ? (
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        </Stack>
+      ) : state.error && isFontsSettled ? (
+        <View className="flex-1 items-center justify-center gap-3 bg-canvas px-6 dark:bg-neutral-950">
+          <AppText
+            variant="h2"
+            className="text-text-primary dark:text-text-inverse"
+          >
+            Startup Error
+          </AppText>
+          <AppText
+            variant="bodyMedium"
+            className="text-center text-text-secondary dark:text-neutral-400"
+          >
+            {state.error}
+          </AppText>
+          <Pressable
+            onPress={actions.retry}
+            className="mt-2 rounded-xl bg-ink px-5 py-2.5 dark:bg-volt"
+          >
+            <AppText
+              variant="labelMedium"
+              className="text-text-inverse dark:text-text-on-volt"
+            >
+              Retry
+            </AppText>
+          </Pressable>
+        </View>
       ) : null}
+      <SplashOverlay
+        isAppReady={isAppReady || state.error !== null}
+        onLayoutReady={handleSplashLayout}
+      />
     </ThemeProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  errorContainer: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.three,
-  },
-});
