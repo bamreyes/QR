@@ -3,12 +3,51 @@
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@theme {
+  /* Fonts */
+  --font-sans: "FamiljenGrotesk_400Regular";
+  --font-sans-medium: "FamiljenGrotesk_500Medium";
+  --font-sans-semibold: "FamiljenGrotesk_600SemiBold";
+  --font-sans-bold: "FamiljenGrotesk_700Bold";
+  --font-mono: "GeistMono_400Regular";
+  --font-mono-medium: "GeistMono_500Medium";
+  --font-mono-semibold: "GeistMono_600SemiBold";
+  --font-mono-bold: "GeistMono_700Bold";
+
+  /* Primary (Volt) */
+  --color-volt-50: #fbffe6;
+  --color-volt-100: #f1ffb0;
+  --color-volt-200: #eaff8a;
+  --color-volt-300: #e1ff54;
+  --color-volt-400: #dbff33;
+  --color-volt-500: #d2ff00;
+  --color-volt-600: #bfe800;
+  --color-volt-700: #95b500;
+  --color-volt-800: #748c00;
+  --color-volt-900: #586b00;
+  --color-volt: #d2ff00;
+
+  /* Surfaces */
+  --color-canvas: #f5f4f0;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #ecebe6;
+  --color-surface-subtle: #f2f1ec;
+  --color-surface-border: #dddcd6;
+  --color-ink: #0a0a0a;
+
+  /* Text */
+  --color-text-primary: #0a0a0a;
+  --color-text-secondary: #6e6d68;
+  --color-text-tertiary: #9a9993;
+  --color-text-inverse: #ffffff;
+  --color-text-on-volt: #0a0a0a;
+  --color-text-on-volt-muted: #3d4a00;
+
+  /* Accents & Status */
+  --color-coral-alert: #ff5d3a;
+  --color-cobalt-tint: #dce6ff;
+  --color-iris-tint: #c4b5fd;
+  --color-emerald-deep: #0a4430;
+  --color-sky-deep: #08425c;
+  --color-marigold-deep: #574600;
 }
