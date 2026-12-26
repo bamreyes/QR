@@ -19,21 +19,26 @@ export type CardThemeId = (typeof CARD_THEME_IDS)[number];
 export const DEFAULT_CARD_THEME_ID: CardThemeId = "volt";
 
 export const CARD_PATTERN_IDS = [
-  "signal",
-  "corner",
-  "moons",
-  "ring",
+  "mosaic",
   "prism",
-  "petals",
-  "arch",
-  "astroid",
-  "orbit",
   "cross",
+  "hourglass",
+  "portal",
+  "wave",
+  "pinwheel",
+  "target",
+  "starburst",
+  "stack",
 ] as const;
 
 export type CardPatternId = (typeof CARD_PATTERN_IDS)[number];
 
-export const DEFAULT_CARD_PATTERN_ID: CardPatternId = "ring";
+export const DEFAULT_CARD_PATTERN_ID: CardPatternId = "wave";
+
+export type EmptyCardThemeId = "neutral";
+export type EmptyCardPatternId = "origami";
+export type ResolvedCardThemeId = CardThemeId | EmptyCardThemeId;
+export type ResolvedCardPatternId = CardPatternId | EmptyCardPatternId;
 
 export interface PersonalQr extends SyncMetadata {
   id: string;

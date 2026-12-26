@@ -23,7 +23,7 @@ export const personalQrs = sqliteTable("personal_qrs", {
   patternId: text("pattern_id")
     .$type<CardPatternId>()
     .notNull()
-    .default("ring"),
+    .default("wave"),
   accountName: text("account_name").notNull(),
   accountNumber: text("account_number"),
   rawPayload: text("raw_payload").notNull(),
@@ -52,7 +52,7 @@ export const recipientQrs = sqliteTable(
     patternId: text("pattern_id")
       .$type<CardPatternId>()
       .notNull()
-      .default("ring"),
+      .default("wave"),
     isVerifiedQrph: integer("is_verified_qrph", { mode: "boolean" })
       .notNull()
       .default(false),

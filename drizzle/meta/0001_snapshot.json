@@ -35,7 +35,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'ring'"
+          "default": "'wave'"
         },
         "account_name": {
           "name": "account_name",
@@ -284,7 +284,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'ring'"
+          "default": "'wave'"
         },
         "is_verified_qrph": {
           "name": "is_verified_qrph",
