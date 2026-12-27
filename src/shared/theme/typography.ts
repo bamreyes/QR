@@ -71,14 +71,14 @@ export const TEXT_STYLES = {
   },
   bodySmall: {
     fontFamily: FONT_FAMILIES.sansRegular,
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     letterSpacing: 0,
   },
   bodySmallEmphasis: {
     fontFamily: FONT_FAMILIES.sansSemiBold,
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     letterSpacing: 0,
   },
   labelLarge: {
@@ -113,14 +113,14 @@ export const TEXT_STYLES = {
   },
   monoSmall: {
     fontFamily: FONT_FAMILIES.monoMedium,
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
     letterSpacing: 0,
   },
   monoOverline: {
-    fontFamily: FONT_FAMILIES.monoBold,
-    fontSize: 11,
-    lineHeight: 14,
+    fontFamily: FONT_FAMILIES.monoSemiBold,
+    fontSize: 12,
+    lineHeight: 16,
     letterSpacing: 0.8,
     textTransform: "uppercase",
   },

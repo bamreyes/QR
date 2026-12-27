@@ -48,6 +48,9 @@ export const COLORS = {
     marigoldDeep: "#574600",
     coralAlert: "#FF5D3A",
   },
+  status: {
+    danger: "#F04438",
+  },
   base: {
     black: "#000000",
     white: "#FFFFFF",

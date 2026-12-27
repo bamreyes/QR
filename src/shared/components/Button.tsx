@@ -9,7 +9,6 @@ import {
   useColorScheme,
 } from "react-native";
 import Animated, {
-  Easing,
   interpolate,
   interpolateColor,
   useAnimatedStyle,
@@ -20,6 +19,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { AppText } from "@/shared/components/AppText";
+import { MOTION } from "@/shared/theme/motion";
 import { COLORS, TACTILE_SHADOWS } from "@/shared/theme/tokens";
 
 export type ButtonVariant = "volt" | "dark" | "surface" | "danger";
@@ -34,17 +34,6 @@ export interface ButtonProps extends Omit<PressableProps, "children" | "style"> 
   className?: string;
   style?: StyleProp<ViewStyle>;
 }
-
-const PRESS_IN_CONFIG = {
-  duration: 90,
-  easing: Easing.out(Easing.quad),
-};
-
-const RELEASE_SPRING_CONFIG = {
-  damping: 18,
-  stiffness: 320,
-  mass: 0.7,
-};
 
 interface VariantPalette {
   restBg: string;
@@ -127,15 +116,17 @@ export function Button({
 
   const handlePressIn = (event: GestureResponderEvent) => {
     if (!isDisabled) {
-      pressProgress.value = withTiming(1, PRESS_IN_CONFIG);
+      pressProgress.set(withTiming(1, MOTION.pressInTiming));
     }
     onPressIn?.(event);
   };
 
   const handlePressOut = (event: GestureResponderEvent) => {
-    pressProgress.value = reducedMotion
-      ? withTiming(0, PRESS_IN_CONFIG)
-      : withSpring(0, RELEASE_SPRING_CONFIG);
+    pressProgress.set(
+      reducedMotion
+        ? withTiming(0, MOTION.pressInTiming)
+        : withSpring(0, MOTION.pressOutSpring),
+    );
     onPressOut?.(event);
   };
 

@@ -14,6 +14,7 @@ import Animated, {
 import { Path, Svg } from "react-native-svg";
 
 import { AppText } from "@/shared/components/AppText";
+import { MOTION } from "@/shared/theme/motion";
 import { COLORS, TACTILE_SHADOWS } from "@/shared/theme/tokens";
 
 const logoMarkDark = require("@/assets/images/logo_mark_dark.webp");
@@ -30,17 +31,6 @@ export interface BottomNavBarProps {
 
 const CRADLE_PATH =
   "M 31 0 L 86 0 C 96.5 0 100.5 7 104.5 16 C 111 31 123.5 42 139.5 42 C 155.5 42 168 31 174.5 16 C 178.5 7 182.5 0 193 0 L 248 0 C 265.121 0 279 13.879 279 31 C 279 48.121 265.121 62 248 62 L 31 62 C 13.879 62 0 48.121 0 31 C 0 13.879 13.879 0 31 0 Z";
-
-const PRESS_IN_CONFIG = {
-  duration: 85,
-  easing: Easing.out(Easing.quad),
-};
-
-const RELEASE_SPRING_CONFIG = {
-  damping: 16,
-  stiffness: 320,
-  mass: 0.65,
-};
 
 const INDICATOR_IN_SPRING = {
   damping: 16,
@@ -99,13 +89,13 @@ function NavTabButton({
     <Pressable
       onPress={onPress}
       onPressIn={() => {
-        pressProgress.set(withTiming(1, PRESS_IN_CONFIG));
+        pressProgress.set(withTiming(1, MOTION.pressInTiming));
       }}
       onPressOut={() => {
         pressProgress.set(
           reducedMotion
-            ? withTiming(0, PRESS_IN_CONFIG)
-            : withSpring(0, RELEASE_SPRING_CONFIG),
+            ? withTiming(0, MOTION.pressInTiming)
+            : withSpring(0, MOTION.pressOutSpring),
         );
       }}
       accessibilityRole="tab"
@@ -231,13 +221,13 @@ export function BottomNavBar({
         <Pressable
           onPress={onPressScan}
           onPressIn={() => {
-            orbPress.set(withTiming(1, PRESS_IN_CONFIG));
+            orbPress.set(withTiming(1, MOTION.pressInTiming));
           }}
           onPressOut={() => {
             orbPress.set(
               reducedMotion
-                ? withTiming(0, PRESS_IN_CONFIG)
-                : withSpring(0, RELEASE_SPRING_CONFIG),
+                ? withTiming(0, MOTION.pressInTiming)
+                : withSpring(0, MOTION.pressOutSpring),
             );
           }}
           accessibilityRole="button"
