@@ -49,3 +49,4 @@ modules/**/android/build/
 # local overrides
 *.local.ts
 *.local.json
+.vscode/

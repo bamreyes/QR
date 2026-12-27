@@ -1,4 +1,4 @@
-import type { PersonalQr } from "@/types/qr";
+import type { CardPatternId, CardThemeId, PersonalQr } from "@/types/qr";
 import { db } from "@/db/client";
 import {
   toPersonalQr,
@@ -59,6 +59,8 @@ export function upsertPersonalQr(qr: PersonalQr, now = Date.now()): PersonalQr {
       set: {
         userId: next.userId,
         bankCode: next.bankCode,
+        themeId: next.themeId,
+        patternId: next.patternId,
         accountName: next.accountName,
         accountNumber: next.accountNumber,
         rawPayload: next.rawPayload,
@@ -99,6 +101,54 @@ export function reorderPersonalQrs(
         .run();
     });
   });
+}
+
+/**
+ * Updates the card color theme of an active personal QR (no-op if unchanged).
+ *
+ * @param id - Personal QR UUID.
+ * @param themeId - New card theme ID.
+ * @param now - Optional Unix timestamp in ms (defaults to `Date.now()`).
+ */
+export function updatePersonalQrTheme(
+  id: string,
+  themeId: CardThemeId,
+  now = Date.now(),
+): void {
+  db.update(personalQrs)
+    .set({ themeId, updatedAt: now, syncStatus: "dirty" })
+    .where(
+      and(
+        eq(personalQrs.id, id),
+        ne(personalQrs.themeId, themeId),
+        isNull(personalQrs.deletedAt),
+      ),
+    )
+    .run();
+}
+
+/**
+ * Updates the Bauhaus card pattern of an active personal QR (no-op if unchanged).
+ *
+ * @param id - Personal QR UUID.
+ * @param patternId - New card pattern ID.
+ * @param now - Optional Unix timestamp in ms (defaults to `Date.now()`).
+ */
+export function updatePersonalQrPattern(
+  id: string,
+  patternId: CardPatternId,
+  now = Date.now(),
+): void {
+  db.update(personalQrs)
+    .set({ patternId, updatedAt: now, syncStatus: "dirty" })
+    .where(
+      and(
+        eq(personalQrs.id, id),
+        ne(personalQrs.patternId, patternId),
+        isNull(personalQrs.deletedAt),
+      ),
+    )
+    .run();
 }
 
 /**

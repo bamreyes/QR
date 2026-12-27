@@ -1,9 +1,9 @@
 import type {
-  VaultAccount,
-  VaultAccountCategory,
-} from "@/types/vault";
+  Recipient,
+  RecipientCategory,
+} from "@/types/recipient";
 
-export type VaultCategoryFilter = VaultAccountCategory | "ALL";
+export type VaultCategoryFilter = RecipientCategory | "ALL";
 export type VaultSortMode = "ALPHABETICAL" | "RECENT";
 
 export interface VaultFilterOptions {
@@ -13,60 +13,60 @@ export interface VaultFilterOptions {
 }
 
 /**
- * Filters vault accounts by category (returns a shallow copy when `"ALL"`).
+ * Filters recipients by category (returns a shallow copy when `"ALL"`).
  *
- * @param accounts - Source list of vault accounts.
+ * @param recipients - Source list of recipients.
  * @param category - Category filter or `"ALL"`.
- * @returns Filtered `VaultAccount[]`.
+ * @returns Filtered `Recipient[]`.
  */
 export function filterByCategory(
-  accounts: readonly VaultAccount[],
+  recipients: readonly Recipient[],
   category: VaultCategoryFilter,
-): VaultAccount[] {
-  if (category === "ALL") return [...accounts];
-  return accounts.filter((account) => account.category === category);
+): Recipient[] {
+  if (category === "ALL") return [...recipients];
+  return recipients.filter((recipient) => recipient.category === category);
 }
 
 /**
- * Filters vault accounts by a case-insensitive substring match on `displayName`.
+ * Filters recipients by a case-insensitive substring match on `displayName`.
  *
- * @param accounts - Source list of vault accounts.
+ * @param recipients - Source list of recipients.
  * @param query - Raw search query string.
- * @returns Matching `VaultAccount[]` (shallow copy if query is blank).
+ * @returns Matching `Recipient[]` (shallow copy if query is blank).
  */
 export function filterBySearch(
-  accounts: readonly VaultAccount[],
+  recipients: readonly Recipient[],
   query: string,
-): VaultAccount[] {
+): Recipient[] {
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  if (normalizedQuery.length === 0) return [...accounts];
+  if (normalizedQuery.length === 0) return [...recipients];
 
-  return accounts.filter((account) =>
-    account.displayName.toLocaleLowerCase().includes(normalizedQuery),
+  return recipients.filter((recipient) =>
+    recipient.displayName.toLocaleLowerCase().includes(normalizedQuery),
   );
 }
 
 /**
- * Sorts vault accounts either alphabetically (`displayName`) or by most recently
+ * Sorts recipients either alphabetically (`displayName`) or by most recently
  * updated (`updatedAt` descending, with alphabetical tie-breaking).
  *
- * @param accounts - Source list of vault accounts.
+ * @param recipients - Source list of recipients.
  * @param sortMode - `"ALPHABETICAL"` or `"RECENT"`.
- * @returns Newly sorted `VaultAccount[]` without mutating the input.
+ * @returns Newly sorted `Recipient[]` without mutating the input.
  */
-export function sortVaultAccounts(
-  accounts: readonly VaultAccount[],
+export function sortRecipients(
+  recipients: readonly Recipient[],
   sortMode: VaultSortMode,
-): VaultAccount[] {
+): Recipient[] {
   if (sortMode === "ALPHABETICAL") {
-    return [...accounts].sort((a, b) =>
+    return [...recipients].sort((a, b) =>
       a.displayName.localeCompare(b.displayName, undefined, {
         sensitivity: "base",
       }),
     );
   }
 
-  return [...accounts].sort((a, b) => {
+  return [...recipients].sort((a, b) => {
     const recencyDiff = b.updatedAt - a.updatedAt;
     if (recencyDiff !== 0) return recencyDiff;
 
@@ -77,22 +77,22 @@ export function sortVaultAccounts(
 }
 
 /**
- * Selects active (non-deleted) vault accounts after applying category, search,
+ * Selects active (non-deleted) recipients after applying category, search,
  * and sort options in sequence.
  *
- * @param accounts - Source list of vault accounts.
+ * @param recipients - Source list of recipients.
  * @param options - Optional category, search query, and sort mode.
- * @returns Visible, sorted `VaultAccount[]`.
+ * @returns Visible, sorted `Recipient[]`.
  */
-export function selectVisibleAccounts(
-  accounts: readonly VaultAccount[],
+export function selectVisibleRecipients(
+  recipients: readonly Recipient[],
   options?: VaultFilterOptions,
-): VaultAccount[] {
-  const activeAccounts = accounts.filter(
-    (account) => account.deletedAt === null,
+): Recipient[] {
+  const activeRecipients = recipients.filter(
+    (recipient) => recipient.deletedAt === null,
   );
   const categoryFiltered = filterByCategory(
-    activeAccounts,
+    activeRecipients,
     options?.category ?? "ALL",
   );
   const searchFiltered = filterBySearch(
@@ -100,5 +100,5 @@ export function selectVisibleAccounts(
     options?.searchQuery ?? "",
   );
 
-  return sortVaultAccounts(searchFiltered, options?.sortMode ?? "ALPHABETICAL");
+  return sortRecipients(searchFiltered, options?.sortMode ?? "ALPHABETICAL");
 }

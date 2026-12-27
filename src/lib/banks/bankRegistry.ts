@@ -1,8 +1,4 @@
-import {
-  BANK_CODES,
-  BankMetadata,
-  type BankCode,
-} from "@/types/bank";
+import { BANK_CODES, BankMetadata, type BankCode } from "@/types/bank";
 
 export const BANK_REGISTRY: Record<BankCode, BankMetadata> = {
   GCASH: {
@@ -13,7 +9,7 @@ export const BANK_REGISTRY: Record<BankCode, BankMetadata> = {
   },
   GOTYME: {
     code: "GOTYME",
-    displayName: "GoTyme Bank",
+    displayName: "GoTyme",
     brandColor: "#00C4CC",
     qrIdentifiers: ["GOTYPHM2XXX"],
   },
