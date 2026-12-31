@@ -86,8 +86,14 @@ export default function RootLayout() {
         <ReceiveProvider>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="receive/form" options={{ headerShown: false }} />
-            <Stack.Screen name="receive/amount" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="receive/form"
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="receive/amount"
+              options={{ headerShown: false }}
+            />
             <Stack.Screen
               name="receive/fullscreen"
               options={{ headerShown: false }}
@@ -101,6 +107,14 @@ export default function RootLayout() {
                 gestureEnabled: false,
                 contentStyle: { backgroundColor: "transparent" },
               }}
+            />
+            <Stack.Screen
+              name="vault/recipient-form"
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="vault/qr-form"
+              options={{ headerShown: false }}
             />
           </Stack>
         </ReceiveProvider>

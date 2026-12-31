@@ -24,16 +24,23 @@ import { Toast } from "@/shared/components/Toast";
 import { COLORS } from "@/shared/theme/tokens";
 import type { QrParseResult } from "@/types/qr";
 
-type ScanTarget = "receive" | "vault" | "recipient";
+type ScanTarget =
+  | "receive"
+  | "vault"
+  | "recipient"
+  | "recipient-qr"
+  | "recipient-draft";
 type ScanOrigin = "orb" | "screen";
 
 export default function ScanQrScreen() {
-  const { target, recipientId, origin, fromTab } = useLocalSearchParams<{
-    target?: ScanTarget;
-    recipientId?: string;
-    origin?: ScanOrigin;
-    fromTab?: BottomNavTab;
-  }>();
+  const { target, recipientId, recipientName, origin, fromTab } =
+    useLocalSearchParams<{
+      target?: ScanTarget;
+      recipientId?: string;
+      recipientName?: string;
+      origin?: ScanOrigin;
+      fromTab?: BottomNavTab;
+    }>();
 
   const { state, derived, actions } = useCameraScanner();
   const { disableTorch, openAppSettings, requestCameraPermission } = actions;
@@ -147,6 +154,39 @@ export default function ScanQrScreen() {
         return;
       }
 
+      if (target === "recipient-draft") {
+        router.replace({
+          pathname: "/vault/qr-form",
+          params: {
+            mode: "add",
+            draft: "true",
+            recipientName: recipientName ?? "",
+            rawPayload: parsed.rawPayload,
+            bankCode: parsed.bankCode,
+            accountName: parsed.recipientName ?? "",
+            accountNumber: parsed.accountNumber ?? "",
+            isVerifiedQrph: String(parsed.isVerifiedQrph),
+          },
+        } as unknown as Href);
+        return;
+      }
+
+      if (target === "recipient-qr" && recipientId) {
+        router.replace({
+          pathname: "/vault/qr-form",
+          params: {
+            mode: "add",
+            recipientId,
+            rawPayload: parsed.rawPayload,
+            bankCode: parsed.bankCode,
+            accountName: parsed.recipientName ?? "",
+            accountNumber: parsed.accountNumber ?? "",
+            isVerifiedQrph: String(parsed.isVerifiedQrph),
+          },
+        } as unknown as Href);
+        return;
+      }
+
       if (target === "recipient" && recipientId) {
         router.replace({
           pathname: "/vault/[recipientId]",
@@ -163,7 +203,7 @@ export default function ScanQrScreen() {
         params: { scannedRawPayload: parsed.rawPayload },
       } as Href);
     },
-    [beginImmediateNavigation, recipientId, target],
+    [beginImmediateNavigation, recipientId, recipientName, target],
   );
 
   const handleBarcodeScanned = useCallback(

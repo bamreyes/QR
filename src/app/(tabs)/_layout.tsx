@@ -36,13 +36,13 @@ export default function TabLayout() {
         tabBar={({ state }) => {
           const currentRoute = state.routes[state.index]?.name;
           const activeTab: BottomNavTab =
-            currentRoute === "temp" ? "vault" : "myQrs";
+            currentRoute === "vault" ? "vault" : "myQrs";
 
           const handleSelectTab = (tab: BottomNavTab) => {
-            const targetRoute = tab === "vault" ? "temp" : "receive";
+            const targetRoute = tab === "vault" ? "vault" : "receive";
             if (currentRoute !== targetRoute) {
               router.navigate(
-                (tab === "vault" ? "/(tabs)/temp" : "/(tabs)/receive") as Href,
+                (tab === "vault" ? "/(tabs)/vault" : "/(tabs)/receive") as Href,
               );
             }
           };
