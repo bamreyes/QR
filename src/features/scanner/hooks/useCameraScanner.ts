@@ -16,7 +16,6 @@ export type CameraPermissionState =
 export interface CameraScannerState {
   isTorchEnabled: boolean;
   isImportingGallery: boolean;
-  isInvalidQrVisible: boolean;
   error: string | null;
 }
 
@@ -25,13 +24,12 @@ export interface CameraScannerDerived {
 }
 
 export interface CameraScannerActions {
-  requestCameraPermission: () => Promise<void>;
+  requestCameraPermission: () => Promise<CameraPermissionState>;
   openAppSettings: () => void;
   toggleTorch: () => void;
   disableTorch: () => void;
   processScannedData: (rawData: string) => QrParseResult | null;
   resetScanLock: () => void;
-  dismissInvalidQr: () => void;
   pickFromGallery: () => Promise<QrParseResult | null>;
   clearError: () => void;
 }
@@ -42,27 +40,35 @@ export interface UseCameraScannerResult {
   actions: CameraScannerActions;
 }
 
+const INVALID_SCAN_COOLDOWN_MS = 1600;
+
 /**
  * Reusable live camera QR scanner hook with synchronous single-scan locking,
  * torch control, permission state mapping, and gallery image import fallback.
- *
- * @returns `{ state, derived, actions }` for the scanner screen.
  */
 export function useCameraScanner(): UseCameraScannerResult {
   const [permission, requestPermission] = useCameraPermissions();
   const [isTorchEnabled, setIsTorchEnabled] = useState(false);
   const [isImportingGallery, setIsImportingGallery] = useState(false);
-  const [isInvalidQrVisible, setIsInvalidQrVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const scanLockRef = useRef(false);
   const isImportingRef = useRef(false);
+  const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCooldownTimer = useCallback(() => {
+    if (cooldownTimerRef.current) {
+      clearTimeout(cooldownTimerRef.current);
+      cooldownTimerRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
+      clearCooldownTimer();
       scanLockRef.current = false;
     };
-  }, []);
+  }, [clearCooldownTimer]);
 
   const permissionState: CameraPermissionState = !permission
     ? "loading"
@@ -72,9 +78,12 @@ export function useCameraScanner(): UseCameraScannerResult {
         ? "denied"
         : "blocked";
 
-  const requestCameraPermission = useCallback(async () => {
-    await requestPermission();
-  }, [requestPermission]);
+  const requestCameraPermission =
+    useCallback(async (): Promise<CameraPermissionState> => {
+      const result = await requestPermission();
+      if (result.granted) return "granted";
+      return result.canAskAgain ? "denied" : "blocked";
+    }, [requestPermission]);
 
   const openAppSettings = useCallback(() => {
     void Linking.openSettings();
@@ -93,14 +102,9 @@ export function useCameraScanner(): UseCameraScannerResult {
   }, []);
 
   const resetScanLock = useCallback(() => {
+    clearCooldownTimer();
     scanLockRef.current = false;
-  }, []);
-
-  const dismissInvalidQr = useCallback(() => {
-    setIsInvalidQrVisible(false);
-    setError(null);
-    scanLockRef.current = false;
-  }, []);
+  }, [clearCooldownTimer]);
 
   const processScannedData = useCallback(
     (rawData: string): QrParseResult | null => {
@@ -110,15 +114,19 @@ export function useCameraScanner(): UseCameraScannerResult {
       const parsed = parseQrPh(rawData);
       if (!parsed || !parsed.hasValidCrc) {
         setError("Not a valid QRPh payment code");
-        setIsInvalidQrVisible(true);
+        clearCooldownTimer();
+        cooldownTimerRef.current = setTimeout(() => {
+          cooldownTimerRef.current = null;
+          scanLockRef.current = false;
+        }, INVALID_SCAN_COOLDOWN_MS);
         return null;
       }
 
+      clearCooldownTimer();
       setError(null);
-      setIsInvalidQrVisible(false);
       return parsed;
     },
-    [],
+    [clearCooldownTimer],
   );
 
   const pickFromGallery =
@@ -126,8 +134,8 @@ export function useCameraScanner(): UseCameraScannerResult {
       if (isImportingRef.current) return null;
       isImportingRef.current = true;
       scanLockRef.current = true;
+      clearCooldownTimer();
       setIsImportingGallery(true);
-      setIsInvalidQrVisible(false);
       setError(null);
 
       try {
@@ -144,14 +152,14 @@ export function useCameraScanner(): UseCameraScannerResult {
         const raw = await decodeQrFromUri(result.assets[0].uri);
         if (!raw) {
           setError("No QR code found in that image.");
-          setIsInvalidQrVisible(true);
+          scanLockRef.current = false;
           return null;
         }
 
         const parsed = parseQrPh(raw);
         if (!parsed || !parsed.hasValidCrc) {
           setError("Not a valid QRPh payment code");
-          setIsInvalidQrVisible(true);
+          scanLockRef.current = false;
           return null;
         }
 
@@ -160,46 +168,43 @@ export function useCameraScanner(): UseCameraScannerResult {
         isImportingRef.current = false;
         setIsImportingGallery(false);
       }
-    }, []);
+    }, [clearCooldownTimer]);
 
-  return useMemo<UseCameraScannerResult>(
+  const actions = useMemo<CameraScannerActions>(
     () => ({
-      state: {
-        isTorchEnabled,
-        isImportingGallery,
-        isInvalidQrVisible,
-        error,
-      },
-      derived: {
-        permissionState,
-      },
-      actions: {
-        requestCameraPermission,
-        openAppSettings,
-        toggleTorch,
-        disableTorch,
-        processScannedData,
-        resetScanLock,
-        dismissInvalidQr,
-        pickFromGallery,
-        clearError,
-      },
-    }),
-    [
-      isTorchEnabled,
-      isImportingGallery,
-      isInvalidQrVisible,
-      error,
-      permissionState,
       requestCameraPermission,
       openAppSettings,
       toggleTorch,
       disableTorch,
       processScannedData,
       resetScanLock,
-      dismissInvalidQr,
+      pickFromGallery,
+      clearError,
+    }),
+    [
+      requestCameraPermission,
+      openAppSettings,
+      toggleTorch,
+      disableTorch,
+      processScannedData,
+      resetScanLock,
       pickFromGallery,
       clearError,
     ],
+  );
+
+  return useMemo<UseCameraScannerResult>(
+    () => ({
+      state: {
+        isTorchEnabled,
+        isImportingGallery,
+        error,
+      },
+      derived: {
+        permissionState,
+      },
+      actions,
+    }),
+    [isTorchEnabled, isImportingGallery, error, permissionState, actions],
   );
 }
