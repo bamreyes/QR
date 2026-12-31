@@ -22,7 +22,7 @@ import { AppText } from "@/shared/components/AppText";
 import { MOTION } from "@/shared/theme/motion";
 import { COLORS, TACTILE_SHADOWS } from "@/shared/theme/tokens";
 
-export type ButtonVariant = "volt" | "dark" | "surface" | "danger";
+export type ButtonVariant = "volt" | "dark" | "surface" | "white" | "danger";
 
 export interface ButtonProps extends Omit<PressableProps, "children" | "style"> {
   label: string;
@@ -74,6 +74,15 @@ function getVariantPalette(
         borderClass: "border border-surface-border dark:border-neutral-800",
         textClass: "text-text-primary dark:text-text-inverse",
         indicatorColor: isDark ? COLORS.text.inverse : COLORS.text.primary,
+        boxShadow: TACTILE_SHADOWS.buttonSurface,
+      };
+    case "white":
+      return {
+        restBg: COLORS.base.white,
+        pressedBg: COLORS.surface.muted,
+        borderClass: "",
+        textClass: "text-text-primary",
+        indicatorColor: COLORS.text.primary,
         boxShadow: TACTILE_SHADOWS.buttonSurface,
       };
     case "danger":

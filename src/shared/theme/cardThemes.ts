@@ -1,3 +1,4 @@
+import { COLORS } from "@/shared/theme/tokens";
 import type {
   CardPatternId,
   CardThemeId,
@@ -6,6 +7,16 @@ import type {
   ResolvedCardPatternId,
   ResolvedCardThemeId,
 } from "@/types/qr";
+
+export interface QrThemeInkColors {
+  dataInk: string;
+  eyeOuter: string;
+  eyeInner: string;
+  cropMark: string;
+}
+
+const MARIGOLD_EYE_INNER = "#CC7A00";
+const MARIGOLD_CROP_MARK = "#995B00";
 
 export interface CardThemePalette<
   TId extends ResolvedCardThemeId = CardThemeId,
@@ -187,4 +198,51 @@ export function getCardPattern(
     return EMPTY_CARD_PATTERN;
   }
   return CARD_PATTERNS[patternId];
+}
+
+/**
+ * Resolves the Color Eyes ink palette and Swiss crop mark color for a given card theme
+ * on a pure `#FFFFFF` quiet-zone plaque.
+ *
+ * Data modules always render in crisp ink (`#0A0A0A`) for universal scanner contrast,
+ * while the three Bauhaus finder eyes carry the active card theme's deep outer frame and
+ * vibrant inner core (with darkened fallbacks on `volt` and `marigold`).
+ *
+ * @param themeId - Active card theme ID (or `"neutral"`).
+ * @returns Resolved `{ dataInk, eyeOuter, eyeInner, cropMark }` hex strings.
+ */
+export function getQrThemeInk(
+  themeId: ResolvedCardThemeId,
+): QrThemeInkColors {
+  const palette = getCardTheme(themeId);
+  const classicInk = COLORS.surface.ink;
+  const voltInk = COLORS.primary[800];
+
+  const eyeOuter =
+    themeId === "obsidian" || themeId === "neutral"
+      ? classicInk
+      : palette.deep;
+
+  const eyeInner =
+    themeId === "volt"
+      ? voltInk
+      : themeId === "marigold"
+        ? MARIGOLD_EYE_INNER
+        : themeId === "neutral"
+          ? classicInk
+          : palette.background;
+
+  const cropMark =
+    themeId === "volt"
+      ? voltInk
+      : themeId === "marigold"
+        ? MARIGOLD_CROP_MARK
+        : palette.deep;
+
+  return {
+    dataInk: classicInk,
+    eyeOuter,
+    eyeInner,
+    cropMark,
+  };
 }

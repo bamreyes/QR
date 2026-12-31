@@ -82,7 +82,7 @@ export const TACTILE_SHADOWS = {
   buttonVolt:
     "inset 1px 1.5px 2.5px rgba(255, 255, 255, 0.42), inset -1px -2px 3px rgba(38, 54, 0, 0.2)",
   buttonDark:
-    "inset 1px 1.5px 2.5px rgba(255, 255, 255, 0.2), inset -1px -2px 3px rgba(0, 0, 0, 0.42)",
+    "inset 1px 1.5px 2.5px rgba(255, 255, 255, 0.08), inset -1px -2px 3px rgba(0, 0, 0, 0.42)",
   buttonSurface:
     "inset 1px 1.5px 2px rgba(255, 255, 255, 0.95), inset -1px -2px 2.5px rgba(20, 20, 26, 0.08)",
   buttonDanger:

@@ -21,6 +21,13 @@ const logoMarkDark = require("@/assets/images/logo_mark_dark.webp");
 
 export type BottomNavTab = "myQrs" | "vault";
 
+export const SCAN_ORB_METRICS = {
+  size: 66,
+  barHeight: 92,
+  offsetFromBarBottom: 26, // 92px bar height - 66px orb height
+  minBottomInset: 12,
+} as const;
+
 export interface BottomNavBarProps {
   activeTab: BottomNavTab;
   onSelectTab: (tab: BottomNavTab) => void;

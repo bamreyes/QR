@@ -113,12 +113,26 @@ export function TextField({
             placeholderTextColor={
               isDark ? COLORS.neutral[500] : COLORS.text.tertiary
             }
-            selectionColor={
+            cursorColor={
               hasError
                 ? COLORS.status.danger
                 : isDark
                   ? COLORS.primary[500]
                   : COLORS.surface.ink
+            }
+            selectionHandleColor={
+              hasError
+                ? COLORS.status.danger
+                : isDark
+                  ? COLORS.primary[500]
+                  : COLORS.surface.ink
+            }
+            selectionColor={
+              hasError
+                ? "rgba(240, 68, 56, 0.24)"
+                : isDark
+                  ? "rgba(210, 255, 0, 0.3)"
+                  : "rgba(210, 255, 0, 0.45)"
             }
             underlineColorAndroid="transparent"
             onFocus={(event) => {
