@@ -49,7 +49,7 @@ export const COLORS = {
     coralAlert: "#FF5D3A",
   },
   status: {
-    danger: "#F04438",
+    danger: "#E53935",
   },
   base: {
     black: "#000000",
