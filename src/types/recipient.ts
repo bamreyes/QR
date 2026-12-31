@@ -4,7 +4,7 @@ export const RECIPIENT_CATEGORIES = [
   "Friends",
   "Family",
   "Merchants",
-  "Bills & Rent",
+  "Utilities",
   "Services",
 ] as const;
 
