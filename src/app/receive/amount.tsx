@@ -89,7 +89,7 @@ export default function ReceiveAmountScreen() {
                     className="text-text-secondary dark:text-neutral-400"
                   >
                     {maskedAccount
-                      ? `Acct. no. · ${maskedAccount}`
+                      ? `Acct. no.: ${maskedAccount}`
                       : (derived.selectedBank?.displayName ?? "QRPh Account")}
                   </AppText>
                 </View>

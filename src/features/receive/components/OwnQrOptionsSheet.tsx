@@ -1,9 +1,4 @@
-import {
-  AlertTriangle,
-  CheckCircle2,
-  PencilLine,
-  Trash2,
-} from "lucide-react-native";
+import { CheckCircle2, PencilLine, Trash2 } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Modal, Pressable, View, useColorScheme } from "react-native";
 import Animated, {
@@ -20,8 +15,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getBankMetadata } from "@/lib/banks/bankRegistry";
 import { maskAccountNumber } from "@/lib/qr/formatQrDisplay";
 import { AppText } from "@/shared/components/AppText";
-import { Button } from "@/shared/components/Button";
 import { CardBanner } from "@/shared/components/CardBanner";
+import { ConfirmDialogCard } from "@/shared/components/ConfirmDialog";
 import { PatternIcon } from "@/shared/components/PatternIcon";
 import { getCardTheme } from "@/shared/theme/cardThemes";
 import { COLORS } from "@/shared/theme/tokens";
@@ -161,74 +156,37 @@ export function OwnQrOptionsSheet({
         </Animated.View>
 
         {confirmingDelete ? (
-          <View className="w-full max-w-[340px] gap-4 rounded-[28px] bg-surface-card p-5 dark:bg-neutral-900">
-            <View className="h-12 w-12 items-center justify-center self-center rounded-[14px] bg-[#FEE2E2]">
-              <AlertTriangle
-                size={22}
-                color={COLORS.status.danger}
-                strokeWidth={2}
-              />
-            </View>
-
-            <View className="gap-1.5">
-              <AppText
-                variant="h2"
-                className="text-text-primary dark:text-text-inverse"
-              >
-                Delete {qr.accountName}?
-              </AppText>
-              <AppText
-                variant="bodyMedium"
-                className="text-text-secondary dark:text-neutral-400"
-              >
-                This permanently removes {qr.accountName} from your personal
-                QRs. You can scan it again anytime.
-              </AppText>
-            </View>
-
-            <View className="flex-row items-center gap-3 rounded-[16px] bg-surface-subtle p-3 dark:bg-neutral-800">
-              <PatternIcon
-                themeId={qr.themeId}
-                patternId={qr.patternId}
-                size={36}
-              />
-              <View className="flex-1 gap-0.5">
-                <AppText
-                  variant="labelLarge"
-                  numberOfLines={1}
-                  className="text-text-primary dark:text-text-inverse"
-                >
-                  {qr.accountName}
-                </AppText>
-                <AppText
-                  variant="monoSmall"
-                  numberOfLines={1}
-                  className="text-text-secondary dark:text-neutral-400"
-                >
-                  {subtitle}
-                </AppText>
-              </View>
-            </View>
-
-            <View className="flex-row gap-2.5 pt-0.5">
-              <View className="flex-1">
-                <Button
-                  label="Cancel"
-                  variant="surface"
-                  fullWidth
-                  onPress={() => setConfirmingDelete(false)}
+          <ConfirmDialogCard
+            title={`Delete ${qr.accountName}?`}
+            description={`This permanently removes ${qr.accountName} from your personal QRs. You can scan it again anytime.`}
+            preview={
+              <View className="flex-row items-center gap-3 rounded-[16px] bg-surface-subtle p-3 dark:bg-neutral-800">
+                <PatternIcon
+                  themeId={qr.themeId}
+                  patternId={qr.patternId}
+                  size={36}
                 />
+                <View className="flex-1 gap-0.5">
+                  <AppText
+                    variant="labelLarge"
+                    numberOfLines={1}
+                    className="text-text-primary dark:text-text-inverse"
+                  >
+                    {qr.accountName}
+                  </AppText>
+                  <AppText
+                    variant="monoSmall"
+                    numberOfLines={1}
+                    className="text-text-secondary dark:text-neutral-400"
+                  >
+                    {subtitle}
+                  </AppText>
+                </View>
               </View>
-              <View className="flex-1">
-                <Button
-                  label="Delete"
-                  variant="danger"
-                  fullWidth
-                  onPress={onConfirmDelete}
-                />
-              </View>
-            </View>
-          </View>
+            }
+            onCancel={() => setConfirmingDelete(false)}
+            onConfirm={onConfirmDelete}
+          />
         ) : (
           <Animated.View
             style={[

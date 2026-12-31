@@ -25,10 +25,7 @@ import { PatternArtwork } from "@/shared/components/PatternArtwork";
 import { getCardTheme } from "@/shared/theme/cardThemes";
 import { MOTION } from "@/shared/theme/motion";
 import { TACTILE_SHADOWS } from "@/shared/theme/tokens";
-import type {
-  ResolvedCardPatternId,
-  ResolvedCardThemeId,
-} from "@/types/qr";
+import type { ResolvedCardPatternId, ResolvedCardThemeId } from "@/types/qr";
 
 export type CardBannerSize = "banner" | "feature" | "tile";
 
@@ -219,7 +216,7 @@ export function CardBanner({
         style,
       ]}
       className={[
-        "relative w-full justify-center overflow-hidden px-4 py-3",
+        "relative w-full justify-center overflow-hidden px-5 py-3",
         className,
       ].join(" ")}
     >

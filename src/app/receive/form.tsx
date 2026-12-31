@@ -1,12 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback } from "react";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Pressable,
-  ScrollView,
-  View,
-} from "react-native";
+import { Trash2 } from "lucide-react-native";
+import { useCallback, useState } from "react";
+import { KeyboardAvoidingView, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { usePersonalQrForm } from "@/features/receive/hooks/usePersonalQrForm";
@@ -16,11 +11,15 @@ import { AppText } from "@/shared/components/AppText";
 import { Button } from "@/shared/components/Button";
 import { CardBanner } from "@/shared/components/CardBanner";
 import { CardStylePicker } from "@/shared/components/CardStylePicker";
+import { ConfirmDialog } from "@/shared/components/ConfirmDialog";
+import { IconButton } from "@/shared/components/IconButton";
+import { PatternIcon } from "@/shared/components/PatternIcon";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { TextField } from "@/shared/components/TextField";
 import { Toast } from "@/shared/components/Toast";
 import { ToggleRow } from "@/shared/components/ToggleRow";
 import { getCardTheme } from "@/shared/theme/cardThemes";
+import { COLORS } from "@/shared/theme/tokens";
 
 function firstParam(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -50,8 +49,15 @@ export default function PersonalQrFormScreen() {
     initialAccountNumber: firstParam(params.accountNumber),
   });
 
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+
   const theme = getCardTheme(state.themeId);
   const maskedAccount = maskAccountNumber(state.accountNumber);
+  const deletePreviewTitle =
+    state.accountName.trim() || derived.bank.displayName;
+  const deletePreviewSubtitle = maskedAccount
+    ? `${derived.bank.displayName} · ${maskedAccount}`
+    : derived.bank.displayName;
 
   const handleSave = useCallback(() => {
     const saved = actions.save();
@@ -61,24 +67,12 @@ export default function PersonalQrFormScreen() {
     router.back();
   }, [actions, receiveActions]);
 
-  const handleDelete = useCallback(() => {
-    Alert.alert(
-      "Delete from My QRs?",
-      "This removes the QR card from your device.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: () => {
-            if (actions.deleteQr()) {
-              receiveActions.refresh();
-              router.back();
-            }
-          },
-        },
-      ],
-    );
+  const handleConfirmDelete = useCallback(() => {
+    setIsConfirmingDelete(false);
+    if (actions.deleteQr()) {
+      receiveActions.refresh();
+      router.back();
+    }
   }, [actions, receiveActions]);
 
   const headerTitle = derived.isEditing
@@ -174,7 +168,25 @@ export default function PersonalQrFormScreen() {
       className="flex-1 bg-canvas dark:bg-neutral-950"
     >
       <View className="px-4 pb-1.5 pt-1">
-        <ScreenHeader title={headerTitle} onBack={() => router.back()} />
+        <ScreenHeader
+          title={headerTitle}
+          onBack={() => router.back()}
+          rightAction={
+            derived.isEditing ? (
+              <IconButton
+                accessibilityLabel="Delete from My QRs"
+                icon={
+                  <Trash2
+                    size={18}
+                    color={COLORS.status.danger}
+                    strokeWidth={2}
+                  />
+                }
+                onPress={() => setIsConfirmingDelete(true)}
+              />
+            ) : undefined
+          }
+        />
       </View>
 
       <KeyboardAvoidingView className="flex-1" behavior="padding">
@@ -205,7 +217,7 @@ export default function PersonalQrFormScreen() {
                   style={{ color: theme.subtext }}
                 >
                   {maskedAccount
-                    ? `Acct. no. · ${maskedAccount}`
+                    ? `Acct. no.: ${maskedAccount}`
                     : derived.bank.displayName}
                 </AppText>
               </View>
@@ -267,21 +279,41 @@ export default function PersonalQrFormScreen() {
               onPress={handleSave}
             />
           </View>
-
-          {derived.isEditing ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Delete from My QRs"
-              onPress={handleDelete}
-              className="items-center py-2.5 active:opacity-70"
-            >
-              <AppText variant="labelMedium" className="text-danger">
-                Delete from My QRs
-              </AppText>
-            </Pressable>
-          ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <ConfirmDialog
+        visible={isConfirmingDelete}
+        title={`Delete ${deletePreviewTitle}?`}
+        description={`This permanently removes ${deletePreviewTitle} from your personal QRs. You can scan it again anytime.`}
+        preview={
+          <View className="flex-row items-center gap-3 rounded-[16px] bg-surface-subtle p-3 dark:bg-neutral-800">
+            <PatternIcon
+              themeId={state.themeId}
+              patternId={state.patternId}
+              size={36}
+            />
+            <View className="flex-1 gap-0.5">
+              <AppText
+                variant="labelLarge"
+                numberOfLines={1}
+                className="text-text-primary dark:text-text-inverse"
+              >
+                {deletePreviewTitle}
+              </AppText>
+              <AppText
+                variant="monoSmall"
+                numberOfLines={1}
+                className="text-text-secondary dark:text-neutral-400"
+              >
+                {deletePreviewSubtitle}
+              </AppText>
+            </View>
+          </View>
+        }
+        onCancel={() => setIsConfirmingDelete(false)}
+        onConfirm={handleConfirmDelete}
+      />
 
       <Toast
         visible={Boolean(state.formError)}
