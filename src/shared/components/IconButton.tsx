@@ -117,7 +117,7 @@ export function IconButton({
       <Animated.View
         style={[{ boxShadow }, animatedStyle, style]}
         className={[
-          "h-[38px] w-[38px] items-center justify-center rounded-xl",
+          "h-[38px] w-[38px] items-center justify-center rounded-[8px]",
           disabled ? "opacity-50" : "",
         ].join(" ")}
       >

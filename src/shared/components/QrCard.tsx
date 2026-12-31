@@ -157,7 +157,7 @@ export const QrCard = memo(function QrCard({
   );
 
   const containerClassName = [
-    "w-full items-center justify-center rounded-[18px] bg-white p-4",
+    "w-full items-center justify-center rounded-[12px] bg-white p-4",
     className,
   ].join(" ");
 

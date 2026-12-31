@@ -172,6 +172,14 @@ export default function MyQrsScreen() {
     setIsOptionsOpen(true);
   }, []);
 
+  const handleLongPressRailQr = useCallback(
+    (id: string) => {
+      selectQr(id);
+      setIsOptionsOpen(true);
+    },
+    [selectQr],
+  );
+
   const handleCloseOptions = useCallback(() => {
     setIsOptionsOpen(false);
   }, []);
@@ -253,6 +261,7 @@ export default function MyQrsScreen() {
                     qrs={state.qrs}
                     selectedQrId={derived.selectedQr.id}
                     onSelectQr={selectQr}
+                    onLongPressQr={handleLongPressRailQr}
                   />
                 </View>
               </View>

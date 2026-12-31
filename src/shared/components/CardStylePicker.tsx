@@ -332,7 +332,7 @@ export const CardStylePicker = memo(function CardStylePicker({
   return (
     <View
       className={[
-        "w-full gap-4 rounded-3xl bg-surface-card p-4 dark:bg-neutral-900",
+        "w-full gap-4 rounded-[14px] bg-surface-card p-4 dark:bg-neutral-900",
         className,
       ].join(" ")}
     >

@@ -30,6 +30,10 @@ export const MOTION = {
     duration: 220,
     easing: GENTLE_EASE,
   },
+  snappySelectTiming: {
+    duration: 140,
+    easing: Easing.out(Easing.cubic),
+  },
   ringInTiming: {
     duration: 260,
     easing: GENTLE_EASE,

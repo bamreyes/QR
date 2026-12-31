@@ -240,7 +240,7 @@ export function Button({
         onLayout={handleLayout}
         style={[{ boxShadow: tokens.boxShadow }, animatedStyle, style]}
         className={[
-          "relative h-[52px] flex-row items-center justify-center gap-2 overflow-hidden rounded-2xl px-5",
+          "relative h-[52px] flex-row items-center justify-center gap-2 overflow-hidden rounded-[10px] px-5",
           fullWidth ? "w-full" : "",
           tokens.borderClass,
           disabled && !loading ? "opacity-50" : "",

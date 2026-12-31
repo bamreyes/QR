@@ -7,6 +7,7 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withSpring,
   withTiming,
 } from "react-native-reanimated";
 import { Defs, LinearGradient, Rect, Stop, Svg } from "react-native-svg";
@@ -25,6 +26,7 @@ export interface AccountSwitcherRailProps {
   qrs: PersonalQr[];
   selectedQrId: string | null;
   onSelectQr: (id: string) => void;
+  onLongPressQr?: (id: string) => void;
 }
 
 const AccountSwitcherItem = memo(function AccountSwitcherItem({
@@ -32,11 +34,13 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
   index,
   isSelected,
   onSelect,
+  onLongPress,
 }: {
   qr: PersonalQr;
   index: number;
   isSelected: boolean;
   onSelect: (id: string) => void;
+  onLongPress?: (id: string) => void;
 }) {
   const reducedMotion = useReducedMotion();
   const pressProgress = useSharedValue(0);
@@ -55,14 +59,14 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
     selectProgress.set(
       withTiming(
         isSelected ? 1 : 0,
-        reducedMotion ? MOTION.selectionTiming : MOTION.surfaceTransition,
+        reducedMotion ? MOTION.pressInTiming : MOTION.snappySelectTiming,
       ),
     );
 
     if (!isSelected && mountActiveBanner) {
       const unmountDelay = reducedMotion
-        ? MOTION.selectionTiming.duration
-        : MOTION.surfaceTransition.duration;
+        ? MOTION.pressInTiming.duration
+        : MOTION.snappySelectTiming.duration;
       const timer = setTimeout(() => setMountActiveBanner(false), unmountDelay);
       return () => clearTimeout(timer);
     }
@@ -73,18 +77,26 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
     onSelect(qr.id);
   }, [onSelect, qr.id]);
 
+  const handleLongPress = useCallback(() => {
+    onLongPress?.(qr.id);
+  }, [onLongPress, qr.id]);
+
   const handlePressIn = useCallback(() => {
-    pressProgress.set(withTiming(1, MOTION.softPressInTiming));
+    pressProgress.set(withTiming(1, MOTION.pressInTiming));
   }, [pressProgress]);
 
   const handlePressOut = useCallback(() => {
-    pressProgress.set(withTiming(0, MOTION.softPressOutTiming));
-  }, [pressProgress]);
+    pressProgress.set(
+      reducedMotion
+        ? withTiming(0, MOTION.pressInTiming)
+        : withSpring(0, MOTION.pressOutSpring),
+    );
+  }, [pressProgress, reducedMotion]);
 
   const containerAnimatedStyle = useAnimatedStyle(() => {
     if (reducedMotion) return {};
-    const pressScale = interpolate(pressProgress.value, [0, 1], [1, 0.97]);
-    const pressY = interpolate(pressProgress.value, [0, 1], [0, 1]);
+    const pressScale = interpolate(pressProgress.value, [0, 1], [1, 0.95]);
+    const pressY = interpolate(pressProgress.value, [0, 1], [0, 1.5]);
     return {
       transform: [{ scale: pressScale }, { translateY: pressY }],
     };
@@ -94,16 +106,20 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
     opacity: selectProgress.value,
     transform: reducedMotion
       ? []
-      : [{ scale: interpolate(selectProgress.value, [0, 1], [0.985, 1]) }],
+      : [{ scale: interpolate(selectProgress.value, [0, 1], [0.94, 1]) }],
   }));
 
   const inactiveLayerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(selectProgress.value, [0, 1], [1, 0]),
+    transform: reducedMotion
+      ? []
+      : [{ scale: interpolate(selectProgress.value, [0, 1], [1, 0.96]) }],
   }));
 
   return (
     <Pressable
       onPress={handlePress}
+      onLongPress={onLongPress ? handleLongPress : undefined}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       accessibilityRole="button"
@@ -116,20 +132,20 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
     >
       <Animated.View
         style={containerAnimatedStyle}
-        className="relative h-[58px] w-full overflow-hidden rounded-[16px]"
+        className="relative h-[58px] w-full overflow-hidden rounded-[10px]"
       >
         {/* Inactive horizontal pill */}
         <Animated.View
           style={inactiveLayerStyle}
           pointerEvents="none"
-          className="absolute inset-0 flex-row items-center gap-2 rounded-[16px] bg-surface-card p-2.5 dark:bg-neutral-900"
+          className="absolute inset-0 flex-row items-center gap-1.5 rounded-[10px] bg-surface-card px-2 py-2 dark:bg-neutral-900"
         >
           <PatternIcon
             themeId={qr.themeId}
             patternId={qr.patternId}
-            size={32}
+            size={30}
           />
-          <View className="flex-1 gap-0.5">
+          <View className="min-w-0 flex-1 gap-0.5">
             <AppText
               variant="monoOverline"
               className="text-text-tertiary dark:text-neutral-500"
@@ -139,6 +155,9 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
             <AppText
               variant="labelSmall"
               numberOfLines={1}
+              ellipsizeMode="tail"
+              adjustsFontSizeToFit
+              minimumFontScale={0.78}
               className="text-text-primary dark:text-text-inverse"
             >
               {bank.displayName}
@@ -157,10 +176,10 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
               themeId={qr.themeId}
               patternId={qr.patternId}
               size="banner"
-              style={{ minHeight: 58, height: 58, borderRadius: 16 }}
+              style={{ minHeight: 58, height: 58, borderRadius: 10 }}
               className="px-3 py-2"
             >
-              <View className="gap-0.5">
+              <View className="min-w-0 gap-0.5">
                 <AppText
                   variant="monoOverline"
                   style={{ color: theme.subtext }}
@@ -170,6 +189,9 @@ const AccountSwitcherItem = memo(function AccountSwitcherItem({
                 <AppText
                   variant="labelMedium"
                   numberOfLines={1}
+                  ellipsizeMode="tail"
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
                   style={{
                     color: theme.text,
                     fontFamily: FONT_FAMILIES.sansBold,
@@ -194,6 +216,7 @@ export const AccountSwitcherRail = memo(function AccountSwitcherRail({
   qrs,
   selectedQrId,
   onSelectQr,
+  onLongPressQr,
 }: AccountSwitcherRailProps) {
   const isDark = useColorScheme() === "dark";
   const scrollY = useSharedValue(0);
@@ -227,6 +250,7 @@ export const AccountSwitcherRail = memo(function AccountSwitcherRail({
             index={index}
             isSelected={qr.id === selectedQrId}
             onSelect={onSelectQr}
+            onLongPress={onLongPressQr}
           />
         ))}
       </Animated.ScrollView>

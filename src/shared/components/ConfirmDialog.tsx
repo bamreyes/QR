@@ -26,7 +26,7 @@ export function ConfirmDialogCard({
   onConfirm,
 }: ConfirmDialogCardProps) {
   return (
-    <View className="w-full max-w-[340px] gap-4 rounded-[28px] bg-surface-card p-5 dark:bg-neutral-900">
+    <View className="w-full max-w-[340px] gap-4 rounded-[18px] bg-surface-card p-5 dark:bg-neutral-900">
       <View className="h-12 w-12 items-center justify-center self-center rounded-[14px] bg-[#FEE2E2]">
         <AlertTriangle
           size={22}

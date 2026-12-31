@@ -82,7 +82,7 @@ export function TextField({
     <View className={["w-full gap-1.5", containerClassName].join(" ")}>
       <View
         className={[
-          "min-h-[64px] flex-row items-center rounded-2xl border-[1.5px] px-4 pt-2.5",
+          "min-h-[64px] flex-row items-center rounded-[12px] border-[1.5px] px-4 pt-2.5",
           surfaceStateClass,
         ].join(" ")}
       >

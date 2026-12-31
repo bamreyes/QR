@@ -89,6 +89,8 @@ export const TACTILE_SHADOWS = {
     "inset 1px 1.5px 2.5px rgba(255, 255, 255, 0.32), inset -1px -2px 3px rgba(89, 10, 8, 0.24)",
   cardMatte3d:
     "inset 1px 1px 1.5px rgba(255, 255, 255, 0.32), inset -1px -1.5px 2px rgba(10, 13, 18, 0.18)",
+  tileMatte3d:
+    "inset 1px 1px 1.5px rgba(255, 255, 255, 0.22), inset -1.5px -2.5px 3px rgba(10, 13, 18, 0.22)",
   iconMatte3d:
     "inset 0.75px 0.75px 1px rgba(255, 255, 255, 0.35), inset -0.75px -1.25px 1.25px rgba(10, 13, 18, 0.2)",
   switcherActive:

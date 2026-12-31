@@ -53,7 +53,7 @@ const SIZE_CONFIG: Record<CardBannerSize, CardPreset> = {
   banner: {
     baseWidth: 339,
     minHeight: 78,
-    radius: 18,
+    radius: 12,
     artWidth: 146,
     artHeight: 153,
     artRight: -12,
@@ -63,7 +63,7 @@ const SIZE_CONFIG: Record<CardBannerSize, CardPreset> = {
   feature: {
     baseWidth: 339,
     minHeight: 148,
-    radius: 22,
+    radius: 14,
     artWidth: 164,
     artHeight: 172,
     artRight: -6,
@@ -73,7 +73,7 @@ const SIZE_CONFIG: Record<CardBannerSize, CardPreset> = {
   tile: {
     baseWidth: 164,
     minHeight: 172,
-    radius: 22,
+    radius: 14,
     artWidth: 164,
     artHeight: 172,
     artRight: 0,
@@ -248,7 +248,10 @@ export function CardBanner({
         pointerEvents="none"
         style={{
           borderRadius: resolvedRadius,
-          boxShadow: TACTILE_SHADOWS.cardMatte3d,
+          boxShadow:
+            size === "tile"
+              ? TACTILE_SHADOWS.tileMatte3d
+              : TACTILE_SHADOWS.cardMatte3d,
         }}
         className="absolute inset-0"
       />

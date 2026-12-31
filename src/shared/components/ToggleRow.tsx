@@ -35,7 +35,7 @@ export const ToggleRow = memo(function ToggleRow({
       accessibilityState={{ checked: value, disabled }}
       accessibilityLabel={accessibilityLabel ?? title}
       className={[
-        "flex-row items-center justify-between rounded-[16px] bg-surface-card px-4 py-3.5 active:opacity-90 dark:bg-neutral-900",
+        "flex-row items-center justify-between rounded-[12px] bg-surface-card px-4 py-3.5 active:opacity-90 dark:bg-neutral-900",
         disabled ? "opacity-50" : "",
         className,
       ].join(" ")}
