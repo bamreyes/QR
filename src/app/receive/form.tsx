@@ -3,7 +3,6 @@ import { useCallback } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   View,
@@ -20,7 +19,7 @@ import { CardStylePicker } from "@/shared/components/CardStylePicker";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { TextField } from "@/shared/components/TextField";
 import { Toast } from "@/shared/components/Toast";
-import { ToggleSwitch } from "@/shared/components/ToggleSwitch";
+import { ToggleRow } from "@/shared/components/ToggleRow";
 import { getCardTheme } from "@/shared/theme/cardThemes";
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -127,27 +126,12 @@ export default function PersonalQrFormScreen() {
   }
 
   const primaryToggleCard = (
-    <View className="flex-row items-center justify-between rounded-[14px] bg-surface-card px-4 py-3 dark:bg-neutral-900">
-      <View className="flex-1 gap-0.5 pr-3">
-        <AppText
-          variant="labelMedium"
-          className="text-text-primary dark:text-text-inverse"
-        >
-          Set as Primary QR
-        </AppText>
-        <AppText
-          variant="monoSmall"
-          className="text-text-secondary dark:text-neutral-400"
-        >
-          Shown first when opening My QRs
-        </AppText>
-      </View>
-      <ToggleSwitch
-        value={state.isPrimary}
-        onValueChange={actions.setIsPrimary}
-        accessibilityLabel="Set as Primary QR"
-      />
-    </View>
+    <ToggleRow
+      title="Set as Default QR"
+      description="Shown first when opening My QRs"
+      value={state.isPrimary}
+      onValueChange={actions.setIsPrimary}
+    />
   );
 
   const accountFields = (
@@ -158,7 +142,8 @@ export default function PersonalQrFormScreen() {
         value={state.accountName}
         onChangeText={actions.setAccountName}
         placeholder="e.g. Juan Dela Cruz"
-        autoCapitalize="words"
+        autoCapitalize="none"
+        autoCorrect={false}
         returnKeyType="next"
         error={state.accountNameError}
       />
@@ -188,17 +173,17 @@ export default function PersonalQrFormScreen() {
       edges={["top", "bottom"]}
       className="flex-1 bg-canvas dark:bg-neutral-950"
     >
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
+      <View className="px-4 pb-1.5 pt-1">
+        <ScreenHeader title={headerTitle} onBack={() => router.back()} />
+      </View>
+
+      <KeyboardAvoidingView className="flex-1" behavior="padding">
         <ScrollView
           keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
           showsVerticalScrollIndicator={false}
-          contentContainerClassName="gap-3 px-4 pb-8 pt-1"
+          contentContainerClassName="gap-2.5 px-4 pb-16 pt-1"
         >
-          <ScreenHeader title={headerTitle} onBack={() => router.back()} />
-
           {/* Live CardBanner preview */}
           <CardBanner
             themeId={state.themeId}

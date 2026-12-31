@@ -87,6 +87,11 @@ export default function RootLayout() {
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="receive/form" options={{ headerShown: false }} />
+            <Stack.Screen name="receive/amount" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="receive/fullscreen"
+              options={{ headerShown: false }}
+            />
             <Stack.Screen
               name="scan"
               options={{
