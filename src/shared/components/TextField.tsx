@@ -82,7 +82,7 @@ export function TextField({
     <View className={["w-full gap-1.5", containerClassName].join(" ")}>
       <View
         className={[
-          "min-h-[64px] flex-row items-center rounded-2xl border-[1.5px] px-4 py-2.5",
+          "min-h-[64px] flex-row items-center rounded-2xl border-[1.5px] px-4 pt-2.5",
           surfaceStateClass,
         ].join(" ")}
       >
@@ -113,12 +113,26 @@ export function TextField({
             placeholderTextColor={
               isDark ? COLORS.neutral[500] : COLORS.text.tertiary
             }
-            selectionColor={
+            cursorColor={
               hasError
                 ? COLORS.status.danger
                 : isDark
                   ? COLORS.primary[500]
                   : COLORS.surface.ink
+            }
+            selectionHandleColor={
+              hasError
+                ? COLORS.status.danger
+                : isDark
+                  ? COLORS.primary[500]
+                  : COLORS.surface.ink
+            }
+            selectionColor={
+              hasError
+                ? "rgba(240, 68, 56, 0.24)"
+                : isDark
+                  ? "rgba(210, 255, 0, 0.3)"
+                  : "rgba(210, 255, 0, 0.45)"
             }
             underlineColorAndroid="transparent"
             onFocus={(event) => {
@@ -129,7 +143,7 @@ export function TextField({
               setIsFocused(false);
               onBlur?.(event);
             }}
-            className="m-0 p-0 text-text-primary dark:text-text-inverse"
+            className="m-0 p-0 pb-2.5 text-text-primary dark:text-text-inverse"
             style={[
               TEXT_STYLES.bodyLargeEmphasis,
               {
@@ -148,7 +162,7 @@ export function TextField({
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel={error ?? "Validation error"}
-            className="ml-2"
+            className="ml-2 pb-2.5"
           >
             <Animated.View style={errorIconAnimatedStyle}>
               <AlertCircle

@@ -1,10 +1,10 @@
 import { findBankCodeByIdentifier } from "@/lib/banks/bankRegistry";
-import { type BankCode } from "@/types/bank";
 import {
   type TlvNode,
   findTlvValue,
   parseNestedTlv,
 } from "@/lib/emvco/parseTlv";
+import { type BankCode } from "@/types/bank";
 
 const MERCHANT_ACCOUNT_TAGS = ["26", "27", "28"] as const;
 const QRPH_GUIDS = new Set(["com.p2pqrpay", "ph.ppmi.p2m"]);
@@ -22,6 +22,20 @@ const UNKNOWN_BANK_INFO: BankInfo = {
   guid: null,
   accountNumber: null,
 };
+
+const MIN_ACCOUNT_DIGITS = 6;
+
+/**
+ * Accepts only numeric account/mobile numbers (ignoring spaces/hyphens) of at least 6 digits.
+ * Rejects opaque alphanumeric proxy tokens (e.g. GCash internal IDs) and short internal codes.
+ */
+function extractValidAccountNumber(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!/^[\d\s-]+$/.test(trimmed)) return null;
+  const digits = trimmed.replace(/\D/g, "");
+  return digits.length >= MIN_ACCOUNT_DIGITS ? digits : null;
+}
 
 /**
  * Extracts bank identity and account number from EMVCo tags `26`–`28`,
@@ -41,7 +55,8 @@ export function extractBankInfo(nodes: TlvNode[]): BankInfo {
     const bankIdentifier = findTlvValue(subNodes, "01");
     // P2P QR PH uses sub-tag `04` for account number; some P2M payloads use `03`.
     const accountNumber =
-      findTlvValue(subNodes, "04") ?? findTlvValue(subNodes, "03");
+      extractValidAccountNumber(findTlvValue(subNodes, "04")) ??
+      extractValidAccountNumber(findTlvValue(subNodes, "03"));
     const bankCode = findBankCodeByIdentifier(bankIdentifier);
     const isVerifiedQrph =
       guid !== null && QRPH_GUIDS.has(guid.trim().toLowerCase());

@@ -51,14 +51,14 @@ export function IconButton({
 
   const restBg =
     variant === "dark"
-      ? COLORS.neutral[800]
+      ? COLORS.neutral[900]
       : isDark
         ? COLORS.neutral[900]
         : COLORS.surface.card;
 
   const pressedBg =
     variant === "dark"
-      ? COLORS.neutral[700]
+      ? COLORS.neutral[800]
       : isDark
         ? COLORS.neutral[800]
         : COLORS.surface.muted;

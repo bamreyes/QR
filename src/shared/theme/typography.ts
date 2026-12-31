@@ -94,10 +94,10 @@ export const TEXT_STYLES = {
     letterSpacing: 0,
   },
   labelSmall: {
-    fontFamily: FONT_FAMILIES.sansBold,
+    fontFamily: FONT_FAMILIES.sansSemiBold,
     fontSize: 12,
     lineHeight: 16,
-    letterSpacing: 0.2,
+    letterSpacing: 0.1,
   },
   monoLarge: {
     fontFamily: FONT_FAMILIES.monoBold,
@@ -113,15 +113,15 @@ export const TEXT_STYLES = {
   },
   monoSmall: {
     fontFamily: FONT_FAMILIES.monoMedium,
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 16,
     letterSpacing: 0,
   },
   monoOverline: {
-    fontFamily: FONT_FAMILIES.monoSemiBold,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 0.8,
+    fontFamily: FONT_FAMILIES.monoMedium,
+    fontSize: 11,
+    lineHeight: 14,
+    letterSpacing: 0.7,
     textTransform: "uppercase",
   },
 } as const satisfies Record<string, TextStyle>;

@@ -45,7 +45,9 @@
         {
           "photosPermission": "Allow Q!? to manage temporary staged QR images in your gallery.",
           "savePhotosPermission": "Allow Q!? to save temporary staged QR images to your gallery.",
-          "granularPermissions": ["photo"]
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ],
       [
@@ -55,7 +57,8 @@
         }
       ],
       "./plugins/withShortCxxPath",
-      "./plugins/withBankAppQueries"
+      "./plugins/withBankAppQueries",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

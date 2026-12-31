@@ -2,6 +2,8 @@ import { Easing, withSequence, withTiming } from "react-native-reanimated";
 
 const GENTLE_EASE = Easing.bezier(0.25, 0.1, 0.25, 1);
 const SOFT_DECEL_EASE = Easing.bezier(0.33, 0, 0.2, 1);
+const IRIS_ENTER_EASE = Easing.bezier(0.4, 0, 0.2, 1);
+const IRIS_EXIT_EASE = Easing.bezier(0.4, 0, 0.2, 1);
 
 /**
  * Shared Reanimated timing and spring presets so interactive controls share a unified tactile feel.
@@ -51,6 +53,38 @@ export const MOTION = {
   },
   shakeStepTiming: {
     duration: 48,
+    easing: Easing.out(Easing.quad),
+  },
+  scannerIrisEnter: {
+    duration: 460,
+    easing: IRIS_ENTER_EASE,
+  },
+  scannerIrisExit: {
+    duration: 380,
+    easing: IRIS_EXIT_EASE,
+  },
+  scannerChromeIn: {
+    duration: 300,
+    easing: SOFT_DECEL_EASE,
+  },
+  scannerChromeOut: {
+    duration: 150,
+    easing: Easing.in(Easing.quad),
+  },
+  scannerFadeIn: {
+    duration: 180,
+    easing: SOFT_DECEL_EASE,
+  },
+  scannerFadeOut: {
+    duration: 150,
+    easing: Easing.in(Easing.quad),
+  },
+  cameraShutterOpen: {
+    duration: 180,
+    easing: SOFT_DECEL_EASE,
+  },
+  cameraShutterClose: {
+    duration: 60,
     easing: Easing.out(Easing.quad),
   },
 } as const;

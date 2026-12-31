@@ -17,8 +17,6 @@ const TABULAR_NUMS_STYLE = { fontVariant: ["tabular-nums"] as const };
 /**
  * High-contrast dark capsule displaying an overline label, a formatted peso amount in Volt,
  * and an optional footnote.
- *
- * @param props - Numeric peso amount, optional overline label (defaults to `"AMOUNT TO PAY"`), optional footnote, and container styling.
  */
 export const AmountBanner = memo(function AmountBanner({
   amount,
@@ -41,9 +39,12 @@ export const AmountBanner = memo(function AmountBanner({
         </AppText>
       ) : null}
       <AppText
-        variant="displaySmall"
+        variant="displayLarge"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.65}
         style={TABULAR_NUMS_STYLE}
-        className="text-volt"
+        className="w-full text-center text-volt"
       >
         ₱ {formatPesoValue(amount)}
       </AppText>

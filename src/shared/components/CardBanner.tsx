@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  StyleSheet,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -200,6 +201,11 @@ export function CardBanner({
   }, []);
 
   const artFrame = computeArtFrame(size, layout.width, layout.height);
+  const flattenedStyle = StyleSheet.flatten(style);
+  const resolvedRadius =
+    typeof flattenedStyle?.borderRadius === "number"
+      ? flattenedStyle.borderRadius
+      : config.radius;
 
   return (
     <Animated.View
@@ -207,7 +213,7 @@ export function CardBanner({
       style={[
         {
           minHeight: config.minHeight,
-          borderRadius: config.radius,
+          borderRadius: resolvedRadius,
         },
         cardAnimatedStyle,
         style,
@@ -244,7 +250,7 @@ export function CardBanner({
       <View
         pointerEvents="none"
         style={{
-          borderRadius: config.radius,
+          borderRadius: resolvedRadius,
           boxShadow: TACTILE_SHADOWS.cardMatte3d,
         }}
         className="absolute inset-0"
