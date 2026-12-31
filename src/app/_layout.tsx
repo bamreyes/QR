@@ -19,6 +19,7 @@ import { StatusBar } from "expo-status-bar";
 import { useCallback, useRef } from "react";
 import { Pressable, View, useColorScheme } from "react-native";
 
+import { ReceiveProvider } from "@/features/receive/hooks/useReceive";
 import { useAppBootstrap } from "@/features/staging/hooks/useAppBootstrap";
 import { AppText } from "@/shared/components/AppText";
 import { SplashOverlay } from "@/shared/components/SplashOverlay";
@@ -82,9 +83,22 @@ export default function RootLayout() {
     >
       <StatusBar style="auto" />
       {isAppReady ? (
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        </Stack>
+        <ReceiveProvider>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="receive/form" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="scan"
+              options={{
+                headerShown: false,
+                presentation: "transparentModal",
+                animation: "none",
+                gestureEnabled: false,
+                contentStyle: { backgroundColor: "transparent" },
+              }}
+            />
+          </Stack>
+        </ReceiveProvider>
       ) : state.error && isFontsSettled ? (
         <View className="flex-1 items-center justify-center gap-3 bg-canvas px-6 dark:bg-neutral-950">
           <AppText
