@@ -48,7 +48,10 @@ Brief 1–2 sentence overview of **what** this PR changes and **why**.
 - [x] No secrets, debug logs, or unrelated changes included
 ```
 
-4. **Create or hand off the PR:**
+4. **Include a Merge Commit Message & Description:**
+   - Always provide a ready-to-paste **Merge commit title** (Conventional Commits format, max 72 chars) and **Merge commit description** (concise bullet summary of the merged changes) alongside the PR title and body.
+
+5. **Create or hand off the PR:**
    - If GitHub CLI (`gh`) is installed and authenticated, offer or run `gh pr create --base main --head <branch> --title "..." --body "..."`.
    - Otherwise, provide the exact push command, GitHub compare URL, and ready-to-paste title and body.
 
