@@ -197,20 +197,28 @@ export function buildCropMarksPath(viewSize: number): string {
   ].join(" ");
 }
 
+const MAX_GEOMETRY_CACHE_SIZE = 24;
+const geometryCache = new Map<string, BauhausQrSvgGeometry>();
+
 /**
- * Builds all vector geometry required to render the Q!? Swiss Bauhaus QR
- * (liquid-connected data modules, 3 Bauhaus quarter-circle finder eyes, and 4 Swiss crop marks).
- *
- * @param payload - Raw string payload to encode.
- * @param errorCorrectionLevel - QR error correction level (defaults to `"M"`).
- * @param viewSize - Square SVG viewBox coordinate size (defaults to `240`).
- * @returns Complete SVG geometry bundle ready for `react-native-svg`.
+ * Builds all vector geometry required to render the Bauhaus QR
+ * (liquid-connected data modules, 3 quarter-circle finder eyes, and corner crop marks).
+ * Results are cached in a small bounded LRU map so switching between accounts is instant.
  */
 export function buildBauhausQrGeometry(
   payload: string,
   errorCorrectionLevel: QRCodeErrorCorrectionLevel = "M",
   viewSize = DEFAULT_VIEW_SIZE,
 ): BauhausQrSvgGeometry {
+  const cacheKey = `${errorCorrectionLevel}:${viewSize}:${payload}`;
+  const cached = geometryCache.get(cacheKey);
+  if (cached) {
+    // Refresh entry order for LRU eviction
+    geometryCache.delete(cacheKey);
+    geometryCache.set(cacheKey, cached);
+    return cached;
+  }
+
   const matrix = buildQrMatrix(payload, errorCorrectionLevel);
   const pad = CROP_MARK_PADDING;
   const innerSize = viewSize - pad * 2;
@@ -222,7 +230,7 @@ export function buildBauhausQrGeometry(
     { x: pad, y: pad + (matrix.size - 7) * cell },
   ];
 
-  return {
+  const geometry: BauhausQrSvgGeometry = {
     viewSize,
     liquidDataPath: buildLiquidModulePath(matrix, pad, cell),
     finderEyes: finderCoords.map((pt) =>
@@ -230,4 +238,14 @@ export function buildBauhausQrGeometry(
     ),
     cropMarksPath: buildCropMarksPath(viewSize),
   };
+
+  if (geometryCache.size >= MAX_GEOMETRY_CACHE_SIZE) {
+    const oldestKey = geometryCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      geometryCache.delete(oldestKey);
+    }
+  }
+  geometryCache.set(cacheKey, geometry);
+
+  return geometry;
 }

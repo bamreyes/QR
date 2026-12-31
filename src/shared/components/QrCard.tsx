@@ -1,11 +1,25 @@
-import { Maximize2 } from "lucide-react-native";
-import { memo, useMemo } from "react";
-import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
+import { memo, useCallback, useMemo, useState } from "react";
+import {
+  Pressable,
+  View,
+  type LayoutChangeEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { Circle, G, Path, Rect, Svg } from "react-native-svg";
 
 import { buildBauhausQrGeometry } from "@/lib/qr/bauhausQrGeometry";
 import { AppText } from "@/shared/components/AppText";
 import { getQrThemeInk } from "@/shared/theme/cardThemes";
+import { MOTION } from "@/shared/theme/motion";
 import { COLORS } from "@/shared/theme/tokens";
 import type { ResolvedCardThemeId } from "@/types/qr";
 
@@ -20,25 +34,64 @@ export interface QrCardProps {
 }
 
 /**
- * Pure-white quiet-zone QR code container with optional index label and expand button.
- * Renders a Swiss Bauhaus liquid-connected QR matrix in `#0A0A0A` with theme-tinted
- * Bauhaus quarter-circle finder eyes (Color Eyes) and corner registration crop marks
- * on `#FFFFFF` to preserve universal scanner contrast across themes.
- *
- * @param props - Encoded EMVCo payload, optional card theme ID, index label, expand handler, QR pixel size, and container styling.
+ * Pure-white quiet-zone QR code container with optional index label and expand action.
+ * Renders a liquid-connected QR matrix in ink with theme-tinted Bauhaus finder eyes
+ * on white to preserve scanner contrast across themes.
  */
 export const QrCard = memo(function QrCard({
   payload,
   themeId = "obsidian",
-  indexLabel,
   onPressExpand,
   qrSize = 212,
   className = "",
   style,
 }: QrCardProps) {
-  const showTopRow = Boolean(indexLabel || onPressExpand);
+  const reducedMotion = useReducedMotion();
+  const pressProgress = useSharedValue(0);
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
 
-  const { dataInk, eyeOuter, eyeInner, cropMark } = useMemo(
+  const handleLayout = useCallback((event: LayoutChangeEvent) => {
+    const nextWidth = Math.floor(event.nativeEvent.layout.width);
+    if (nextWidth > 0) {
+      setMeasuredWidth((prev) => (prev === nextWidth ? prev : nextWidth));
+    }
+  }, []);
+
+  // Keep uniform padding on all four sides once the square card width is known
+  const cardPadding = 16;
+  const resolvedQrSize =
+    measuredWidth !== null
+      ? Math.max(120, measuredWidth - cardPadding * 2)
+      : qrSize;
+
+  const handlePressIn = useCallback(() => {
+    pressProgress.set(withTiming(1, MOTION.pressInTiming));
+  }, [pressProgress]);
+
+  const handlePressOut = useCallback(() => {
+    pressProgress.set(
+      reducedMotion
+        ? withTiming(0, MOTION.pressInTiming)
+        : withSpring(0, MOTION.pressOutSpring),
+    );
+  }, [pressProgress, reducedMotion]);
+
+  const pressAnimatedStyle = useAnimatedStyle(() => {
+    if (reducedMotion) {
+      return {
+        opacity: interpolate(pressProgress.value, [0, 1], [1, 0.92]),
+      };
+    }
+
+    return {
+      transform: [
+        { scale: interpolate(pressProgress.value, [0, 1], [1, 0.975]) },
+        { translateY: interpolate(pressProgress.value, [0, 1], [0, 1.5]) },
+      ],
+    };
+  });
+
+  const { dataInk, eyeOuter, eyeInner } = useMemo(
     () => getQrThemeInk(themeId),
     [themeId],
   );
@@ -48,45 +101,12 @@ export const QrCard = memo(function QrCard({
     [payload],
   );
 
-  return (
-    <View
-      style={style}
-      className={[
-        "w-full items-center justify-center rounded-[24px] bg-white p-6",
-        className,
-      ].join(" ")}
-    >
-      {showTopRow ? (
-        <View className="mb-3 w-full flex-row items-center justify-between">
-          {indexLabel ? (
-            <AppText variant="monoSmall" className="text-text-tertiary">
-              {indexLabel}
-            </AppText>
-          ) : (
-            <View />
-          )}
-          {onPressExpand ? (
-            <Pressable
-              onPress={onPressExpand}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel="Expand QR code"
-              className="h-8 w-8 items-center justify-center rounded-xl bg-surface-subtle active:opacity-75"
-            >
-              <Maximize2
-                size={16}
-                color={COLORS.text.primary}
-                strokeWidth={2}
-              />
-            </Pressable>
-          ) : null}
-        </View>
-      ) : null}
-
-      <View className="items-center justify-center p-1">
+  const content = (
+    <>
+      <View className="items-center justify-center">
         <Svg
-          width={qrSize}
-          height={qrSize}
+          width={resolvedQrSize}
+          height={resolvedQrSize}
           viewBox={`0 0 ${geometry.viewSize} ${geometry.viewSize}`}
         >
           {/* Pure-white quiet zone */}
@@ -96,16 +116,6 @@ export const QrCard = memo(function QrCard({
             width={geometry.viewSize}
             height={geometry.viewSize}
             fill={COLORS.base.white}
-          />
-
-          {/* Swiss registration corner crop marks */}
-          <Path
-            d={geometry.cropMarksPath}
-            fill="none"
-            stroke={cropMark}
-            strokeOpacity={0.55}
-            strokeWidth={1.3}
-            strokeLinecap="round"
           />
 
           {/* Liquid-connected QR data modules (single combined path for 60fps RN SVG) */}
@@ -135,6 +145,46 @@ export const QrCard = memo(function QrCard({
           </G>
         </Svg>
       </View>
+
+      {onPressExpand ? (
+        <View className="mt-1.5 flex-row items-center justify-center gap-1.5">
+          <AppText variant="monoOverline" className="text-text-tertiary">
+            TAP TO EXPAND
+          </AppText>
+        </View>
+      ) : null}
+    </>
+  );
+
+  const containerClassName = [
+    "w-full items-center justify-center rounded-[18px] bg-white p-4",
+    className,
+  ].join(" ");
+
+  if (onPressExpand) {
+    return (
+      <Pressable
+        onPress={onPressExpand}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        accessibilityRole="button"
+        accessibilityLabel="Expand QR code to fullscreen"
+        className="w-full"
+      >
+        <Animated.View
+          onLayout={handleLayout}
+          style={[pressAnimatedStyle, style]}
+          className={containerClassName}
+        >
+          {content}
+        </Animated.View>
+      </Pressable>
+    );
+  }
+
+  return (
+    <View onLayout={handleLayout} style={style} className={containerClassName}>
+      {content}
     </View>
   );
 });

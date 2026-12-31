@@ -82,7 +82,7 @@ export function TextField({
     <View className={["w-full gap-1.5", containerClassName].join(" ")}>
       <View
         className={[
-          "min-h-[64px] flex-row items-center rounded-2xl border-[1.5px] px-4 py-2.5",
+          "min-h-[64px] flex-row items-center rounded-2xl border-[1.5px] px-4 pt-2.5",
           surfaceStateClass,
         ].join(" ")}
       >
@@ -143,7 +143,7 @@ export function TextField({
               setIsFocused(false);
               onBlur?.(event);
             }}
-            className="m-0 p-0 text-text-primary dark:text-text-inverse"
+            className="m-0 p-0 pb-2.5 text-text-primary dark:text-text-inverse"
             style={[
               TEXT_STYLES.bodyLargeEmphasis,
               {
@@ -162,7 +162,7 @@ export function TextField({
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel={error ?? "Validation error"}
-            className="ml-2"
+            className="ml-2 pb-2.5"
           >
             <Animated.View style={errorIconAnimatedStyle}>
               <AlertCircle
